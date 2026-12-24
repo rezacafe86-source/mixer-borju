@@ -324,4 +324,426 @@
           <button type="button" data-vpad="OCTAVE_BASS" onclick="selectVocalPad('OCTAVE_BASS')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">OCTAVE LOW<br><span class="text-[8px] font-normal text-amber-200">SUARA NGEBASS</span></button>
           <button type="button" data-vpad="KARAOKE_HALL" onclick="selectVocalPad('KARAOKE_HALL')" class="btn-bj btn-gold py-2.5 px-2 text-[10px] leading-tight">KARAOKE<br><span class="text-[8px] font-normal">HALL EMPUK</span></button>
           <button type="button" data-vpad="CONCERT_STAGE" onclick="selectVocalPad('CONCERT_STAGE')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">CONCERT<br><span class="text-[8px] font-normal text-amber-200">PANGGUNG LIVE</span></button>
-          <button type="button" data-vpad="DANGDUT_ECHO" onclick="selectVocalPad('DANGDUT_ECHO')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">DANGDUT<br><span
+          <button type="button" data-vpad="DANGDUT_ECHO" onclick="selectVocalPad('DANGDUT_ECHO')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">DANGDUT<br><span class="text-[8px] font-normal text-amber-200">CENGKOK ECHO</span></button>
+          <button type="button" data-vpad="STUDIO_PRO" onclick="selectVocalPad('STUDIO_PRO')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">STUDIO PRO<br><span class="text-[8px] font-normal text-amber-200">REKAMAN BENING</span></button>
+          <button type="button" data-vpad="MC_PODCAST" onclick="selectVocalPad('MC_PODCAST')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">MC / RADIO<br><span class="text-[8px] font-normal text-amber-200">SUARA TEGAS</span></button>
+          <button type="button" data-vpad="DRY_NATURAL" onclick="selectVocalPad('DRY_NATURAL')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">ASLI DRY<br><span class="text-[8px] font-normal text-amber-200">TANPA EFEK</span></button>
+        </div>
+
+        <div class="flex flex-col gap-1 pt-1">
+          <div class="flex justify-between text-[11px] mono">
+            <span class="text-yellow-300 font-bold">HARMONY / DUET MIX</span>
+            <span id="harmMixLbl" class="text-blue-300 font-bold">0%</span>
+          </div>
+          <input id="harmMix" type="range" min="0" max="100" value="0" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+      </div>
+
+      <div class="bj-inset p-3.5 flex flex-col gap-3.5">
+        <h2 class="text-xs font-black text-blue-400 uppercase tracking-wide">EFEK VOKAL LENGKAP &amp; EQ MIC</h2>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">ECHO MIX</span><span id="echoMixLbl" class="text-yellow-300 font-bold">30%</span></div>
+          <input id="echoMix" type="range" min="0" max="100" value="30" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">ECHO DELAY TIME</span><span id="echoTimeLbl" class="text-yellow-300 font-bold">260 ms</span></div>
+          <input id="echoTime" type="range" min="80" max="600" value="260" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">REVERB HALL/ROOM</span><span id="revMixLbl" class="text-blue-300 font-bold">35%</span></div>
+          <input id="revMix" type="range" min="0" max="100" value="35" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">FEEDBACK ECHO</span><span id="echoFbLbl" class="text-yellow-300 font-bold">34%</span></div>
+          <input id="echoFb" type="range" min="0" max="75" value="34" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">MIC LOW</span><span id="micLowLbl" class="text-slate-200 font-bold">0 dB</span></div>
+          <input id="micLow" type="range" min="-12" max="12" value="0" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">MIC MID</span><span id="micMidLbl" class="text-blue-300 font-bold">+2 dB</span></div>
+          <input id="micMid" type="range" min="-12" max="12" value="2" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">MIC HIGH (CLARITY)</span><span id="micHighLbl" class="text-blue-300 font-bold">+2 dB</span></div>
+          <input id="micHigh" type="range" min="-12" max="12" value="2" class="bj-slider" oninput="updateVocalFx()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DJ HP (LENGKAP) -->
+    <section id="view-dj" class="hidden bj-card p-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
+        <div>
+          <span class="text-xs font-black text-yellow-300 uppercase">DJ HP — DECK, PAD &amp; TEMPO</span>
+          <div id="djStatusLbl" class="text-[10px] mono text-blue-300">BPM: 128 • CROSSFADER: CENTER</div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnDjBeat" type="button" onclick="toggleBeat()" class="btn-bj btn-blue px-3 py-1 text-[10px]">BEAT ON/OFF</button>
+          <button type="button" onclick="resetDj()" class="btn-bj px-2.5 py-1 text-[10px]">RESET DJ</button>
+        </div>
+      </div>
+
+      <!-- BPM & Crossfader -->
+      <div class="bj-inset p-3 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-[11px] mono">
+          <span class="text-yellow-300 font-bold">TEMPO BEAT</span>
+          <span id="bpmLbl" class="text-blue-300 font-bold">128 BPM (469ms)</span>
+        </div>
+        <input id="bpmSlider" type="range" min="80" max="165" value="128" class="bj-slider" oninput="updateBpm(this.value)" />
+
+        <div class="flex items-center justify-between text-[11px] mono pt-1">
+          <span class="text-slate-300 font-bold">DECK A (BASS)</span>
+          <span id="xfadeLbl" class="text-yellow-300 font-bold">CENTER</span>
+          <span class="text-slate-300 font-bold">DECK B (HIGH)</span>
+        </div>
+        <input id="xfadeSlider" type="range" min="-10" max="10" value="0" class="bj-slider" oninput="updateCrossfader(this.value)" />
+      </div>
+
+      <!-- Sound Pads -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" onclick="playSfx('KICK')" class="btn-bj btn-gold py-4 text-xs">KICK BASS</button>
+        <button type="button" onclick="playSfx('SNARE')" class="btn-bj py-4 text-xs">SNARE</button>
+        <button type="button" onclick="playSfx('HIHAT')" class="btn-bj py-4 text-xs">HI-HAT</button>
+        <button type="button" onclick="playSfx('CLAP')" class="btn-bj py-4 text-xs">CLAP DJ</button>
+        <button type="button" onclick="playSfx('SIREN')" class="btn-bj btn-red py-4 text-xs">SIREN DJ</button>
+        <button type="button" onclick="playSfx('DROP')" class="btn-bj btn-blue py-4 text-xs">BASS DROP</button>
+        <button type="button" onclick="playSfx('LASER')" class="btn-bj py-4 text-xs">LASER FX</button>
+        <button type="button" onclick="playSfx('HORN')" class="btn-bj btn-gold py-4 text-xs">AIR HORN</button>
+      </div>
+
+      <!-- Filter Sweep -->
+      <div class="bj-inset p-3 flex flex-col gap-1.5">
+        <div class="flex justify-between text-[11px] mono">
+          <span class="text-blue-300 font-bold">DJ FILTER SWEEP</span>
+          <span id="djFilterLbl" class="text-yellow-300 font-bold">OPEN (20kHz)</span>
+        </div>
+        <input id="djFilterSlider" type="range" min="200" max="20000" value="20000" class="bj-slider" oninput="updateDjFilter(this.value)" />
+      </div>
+    </section>
+
+    <!-- TAB 5: SOUNDCARD -->
+    <section id="view-sc" class="hidden bj-card p-3 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-black text-yellow-300 uppercase">SOUNDCARD (USB / F999)</span>
+        <button type="button" onclick="scanSoundcard()" class="btn-bj btn-blue px-3 py-1 text-[10px]">↻ SCAN</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] mono">
+        <div class="bj-inset p-2.5 space-y-1">
+          <label class="text-yellow-300 font-bold">INPUT (MIC / SOUNDCARD)</label>
+          <select id="scIn" class="w-full bg-[#070a10] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
+            <option value="">Default Microphone</option>
+          </select>
+        </div>
+        <div class="bj-inset p-2.5 space-y-1">
+          <label class="text-blue-300 font-bold">OUTPUT (SPEAKER / HEADSET)</label>
+          <select id="scOut" class="w-full bg-[#070a10] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
+            <option value="">Default Output</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const FREQS = [
+      31,40,50,63,80,100,125,160,200,250,
+      315,400,500,630,800,1000,1250,1600,2000,2500,
+      3150,4000,5000,6300,8000,10000,12500,16000,18000,20000
+    ];
+    const CHANNELS = FREQS.map((f, i) => ({
+      id: i + 1, freq: f,
+      gain: i === 0 ? 2.5 : i === 1 ? 3.0 : i === 2 ? 4.5 : i === 3 ? 5.0 : 0,
+      pan: 0, on: true
+    }));
+    let masterL = -12.0, masterR = -12.0, mainMute = false;
+    let overThresh = -4.0, limitOn = true, stabilOn = true, autoDuck = 1.0;
+    let asliOn = true, micOn = false, bassModeOn = true;
+    let activeVocalPad = "KARAOKE_HALL";
+    let bpm = 128, xfade = 0, djFilterFreq = 20000;
+    let ctx = null, ready = false, filters = [], bassF, midF, trebF, djSweepF, limiter, gL, gR, merger, analyser;
+    let mp3El = new Audio(); mp3El.crossOrigin = "anonymous";
+    let mp3Src = null, beatOn = false, beatTimer = null, beatStep = 0;
+    let micStream = null, micSrc = null, micGain, micDry, micLowF, micMidF, micHighF, echoDelay, echoFb, echoWet, revNode, revWet;
+    let harmGain, harmD1, harmD2, harmL1, harmL2, harmLG1, harmLG2;
+
+    const fmtF = (f) => f >= 1000 ? `${(f / 1000).toFixed(f % 1000 === 0 ? 0 : 1)}kHz` : `${f}Hz`;
+
+    function buildChannels() {
+      const bank = document.getElementById("channelBank");
+      bank.innerHTML = "";
+      CHANNELS.forEach((ch, i) => {
+        const num = String(ch.id).padStart(2, "0");
+        const strip = document.createElement("div");
+        strip.className = "ch-strip bj-inset p-2 flex flex-col gap-2 shrink-0";
+        strip.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] mono font-bold text-slate-200">CH ${num}</span>
+            <button id="chon-${i}" type="button" onclick="toggleChOn(${i})" class="btn-bj ${ch.on ? "btn-blue" : ""} px-2 py-0.5 text-[9px]">${ch.on ? "ON" : "OFF"}</button>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between text-[9px] mono"><span class="text-yellow-300 font-bold">FREQ</span><span id="chfl-${i}" class="text-blue-300">${fmtF(ch.freq)}</span></div>
+            <input type="range" min="25" max="20000" value="${ch.freq}" class="bj-slider" oninput="setChFreq(${i}, this.value)" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between text-[9px] mono"><span class="text-yellow-300 font-bold">L/R</span><span id="chpl-${i}" class="text-slate-300">${ch.pan === 0 ? "C" : (ch.pan > 0 ? "R" + ch.pan : "L" + Math.abs(ch.pan))}</span></div>
+            <input type="range" min="-10" max="10" value="${ch.pan}" class="bj-slider" oninput="setChPan(${i}, this.value)" />
+          </div>
+          <div class="flex items-center justify-center py-2">
+            <input type="range" min="-12" max="12" step="0.5" value="${ch.gain}" class="bj-vfader" oninput="setChGain(${i}, this.value)" />
+          </div>
+          <div id="chgl-${i}" class="text-center text-[10px] mono font-bold text-yellow-300">${ch.gain > 0 ? "+" : ""}${ch.gain.toFixed(1)}dB</div>
+        `;
+        bank.appendChild(strip);
+      });
+    }
+
+    function toggleChOn(i) { CHANNELS[i].on = !CHANNELS[i].on; const b = document.getElementById(`chon-${i}`); if (b) { b.textContent = CHANNELS[i].on ? "ON" : "OFF"; b.classList.toggle("btn-blue", CHANNELS[i].on); } applyAudio(); }
+    function setChFreq(i, v) { CHANNELS[i].freq = Number(v); document.getElementById(`chfl-${i}`).textContent = fmtF(CHANNELS[i].freq); if (ctx && filters[i]) filters[i].frequency.setTargetAtTime(CHANNELS[i].freq, ctx.currentTime, 0.02); }
+    function setChPan(i, v) { CHANNELS[i].pan = Number(v); document.getElementById(`chpl-${i}`).textContent = CHANNELS[i].pan === 0 ? "C" : (CHANNELS[i].pan > 0 ? `R${CHANNELS[i].pan}` : `L${Math.abs(CHANNELS[i].pan)}`); }
+    function setChGain(i, v) { CHANNELS[i].gain = Number(v); document.getElementById(`chgl-${i}`).textContent = `${CHANNELS[i].gain > 0 ? "+" : ""}${CHANNELS[i].gain.toFixed(1)}dB`; applyAudio(); }
+
+    function switchTab(t) {
+      ["30ch", "yt", "mic", "dj", "sc"].forEach((id) => {
+        document.getElementById(`view-${id}`)?.classList.toggle("hidden", id !== t);
+        document.getElementById(`tab-${id}`)?.classList.toggle("btn-gold", id === t);
+      });
+    }
+    function setLayoutMode(m) {
+      document.body.classList.remove("mode-miring", "mode-berdiri", "mode-laptop");
+      document.body.classList.add(`mode-${m}`);
+      ["miring", "berdiri", "laptop"].forEach((id) => document.getElementById(`mode-${id}`)?.classList.toggle("btn-gold", id === m));
+    }
+    function setOverThresh(v) { overThresh = Number(v); document.getElementById("overThreshLbl").textContent = `${overThresh.toFixed(1)} dB`; applyAudio(); }
+    function toggleLimit() { limitOn = !limitOn; document.getElementById("btnLimit").classList.toggle("btn-blue", limitOn); applyAudio(); }
+    function toggleStabil() { stabilOn = !stabilOn; const b = document.getElementById("btnStabil"); b.innerHTML = `STABIL:<br>${stabilOn ? "ON" : "OFF"}`; b.classList.toggle("btn-blue", stabilOn); document.getElementById("stabilTitle").textContent = stabilOn ? "STABIL!" : "OFF"; }
+    function setMasterBoth(v) { masterL = masterR = Number(v); if (masterL > -36) mainMute = false; syncMasterUI(); applyAudio(); }
+    function toggleMainMute() { mainMute = !mainMute; syncMasterUI(); applyAudio(); }
+    function syncMasterUI() {
+      document.getElementById("qMaster").value = masterL; document.getElementById("qMasterLbl").textContent = `${masterL.toFixed(1)}dB`;
+      document.getElementById("qML").value = masterL; document.getElementById("qMLLbl").textContent = `${masterL.toFixed(1)}dB`;
+      document.getElementById("qMR").value = masterR; document.getElementById("qMRLbl").textContent = `${masterR.toFixed(1)}dB`;
+      document.getElementById("bigMasterSlider").value = masterL; document.getElementById("bigMasterLbl").textContent = mainMute ? "MUTE" : `${masterL.toFixed(1)} dB`;
+      const btn = document.getElementById("btnMainOn"); btn.textContent = mainMute ? "MUTE" : "MAIN ON"; btn.classList.toggle("btn-blue", !mainMute); btn.classList.toggle("btn-red", mainMute);
+    }
+
+    function updateQuickTone() {
+      const b = Number(document.getElementById("qBass").value), m = Number(document.getElementById("qMid").value), t = Number(document.getElementById("qTreb").value), mm = Number(document.getElementById("qMMic").value);
+      document.getElementById("qBassLbl").textContent = `${b > 0 ? "+" : ""}${b}dB`; document.getElementById("qMidLbl").textContent = `${m > 0 ? "+" : ""}${m}dB`; document.getElementById("qTrebLbl").textContent = `${t > 0 ? "+" : ""}${t}dB`; document.getElementById("qMMicLbl").textContent = `${mm}%`;
+      if (document.getElementById("customBassBoost")) { document.getElementById("customBassBoost").value = b; document.getElementById("customBassBoostLbl").textContent = `${b > 0 ? "+" : ""}${b}dB`; }
+      if (ctx && ready) { bassF.gain.setTargetAtTime(bassModeOn ? b : 0, ctx.currentTime, 0.02); midF.gain.setTargetAtTime(m, ctx.currentTime, 0.02); trebF.gain.setTargetAtTime(t, ctx.currentTime, 0.02); if (micGain) micGain.gain.setTargetAtTime(mm / 100, ctx.currentTime, 0.02); }
+    }
+    function toggleBassMode() { bassModeOn = !bassModeOn; const btn = document.getElementById("btnBassMode"); if (btn) { btn.textContent = `BASS: ${bassModeOn ? "ON" : "OFF"}`; btn.classList.toggle("btn-blue", bassModeOn); } updateCustomBass(); }
+    function updateCustomBass() {
+      const f = Number(document.getElementById("customBassFreq").value), g = Number(document.getElementById("customBassBoost").value);
+      document.getElementById("customBassFreqLbl").textContent = `${f}Hz`; document.getElementById("customBassBoostLbl").textContent = `${g > 0 ? "+" : ""}${g}dB`;
+      document.getElementById("qBass").value = g; document.getElementById("qBassLbl").textContent = `${g > 0 ? "+" : ""}${g}dB`;
+      if (ctx && ready && bassF) { bassF.frequency.setTargetAtTime(f, ctx.currentTime, 0.02); bassF.gain.setTargetAtTime(bassModeOn ? g : 0, ctx.currentTime, 0.02); }
+    }
+
+    function applyPreset(name) {
+      ["BASS_HOREG","DJ_DUGEM","KARAOKE_EMPUK","VOKAL_JERNIH","DANGDUT","POP_AKUSTIK","LIVE_BAND","CERAMAH_MC","OUTDOOR","FLAT"].forEach((p) => document.getElementById(`pr-${p}`)?.classList.toggle("btn-gold", p === name));
+      CHANNELS.forEach((ch, i) => {
+        if (name === "FLAT") ch.gain = 0;
+        else if (name === "BASS_HOREG") ch.gain = i < 4 ? 4 + i * 0.5 : i < 8 ? 2 : i > 24 ? 1.5 : 0;
+        else if (name === "DJ_DUGEM") ch.gain = i < 5 ? 5 : i > 22 ? 2.5 : -0.5;
+        else if (name === "KARAOKE_EMPUK") ch.gain = i < 4 ? 2.5 : (i >= 14 && i <= 20) ? 2 : 0;
+        else if (name === "VOKAL_JERNIH") ch.gain = i < 3 ? -1 : (i >= 15 && i <= 22) ? 3 : 0;
+        else if (name === "DANGDUT") ch.gain = i < 4 ? 3.5 : (i >= 14 && i <= 19) ? 2.5 : i > 23 ? 2 : 0;
+        else if (name === "POP_AKUSTIK") ch.gain = i < 4 ? 2 : (i >= 10 && i <= 14) ? -1 : i > 20 ? 2.5 : 0.5;
+        else if (name === "LIVE_BAND") ch.gain = i < 5 ? 3 : (i >= 8 && i <= 12) ? -1 : (i >= 16 && i <= 22) ? 2 : i > 24 ? 2.5 : 0;
+        else if (name === "CERAMAH_MC") ch.gain = i < 4 ? -3 : (i >= 14 && i <= 21) ? 3.5 : i > 25 ? -1 : 0;
+        else if (name === "OUTDOOR") ch.gain = i < 5 ? 4.5 : (i >= 16 && i <= 22) ? 2.5 : i > 24 ? 3 : 0;
+      });
+      buildChannels(); applyAudio();
+    }
+
+    function makeIR(ac) {
+      const len = Math.floor(ac.sampleRate * 1.6), buf = ac.createBuffer(2, len, ac.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.3); }
+      return buf;
+    }
+
+    async function startAudio() {
+      try {
+        if (!ctx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext; ctx = new Ctx();
+          filters = CHANNELS.map((ch) => { const f = ctx.createBiquadFilter(); f.type = "peaking"; f.frequency.value = ch.freq; f.Q.value = 1.4; f.gain.value = ch.gain; return f; });
+          for (let i = 0; i < filters.length - 1; i++) filters[i].connect(filters[i + 1]);
+          bassF = ctx.createBiquadFilter(); bassF.type = "lowshelf"; bassF.frequency.value = 80;
+          midF = ctx.createBiquadFilter(); midF.type = "peaking"; midF.frequency.value = 1200;
+          trebF = ctx.createBiquadFilter(); trebF.type = "highshelf"; trebF.frequency.value = 6500;
+          djSweepF = ctx.createBiquadFilter(); djSweepF.type = "lowpass"; djSweepF.frequency.value = djFilterFreq;
+          limiter = ctx.createDynamicsCompressor();
+          gL = ctx.createGain(); gR = ctx.createGain(); merger = ctx.createChannelMerger(2);
+          analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+
+          filters[filters.length - 1].connect(bassF); bassF.connect(midF); midF.connect(trebF); trebF.connect(djSweepF); djSweepF.connect(limiter);
+          limiter.connect(gL); limiter.connect(gR); gL.connect(merger, 0, 0); gR.connect(merger, 0, 1); merger.connect(analyser); analyser.connect(ctx.destination);
+
+          mp3Src = ctx.createMediaElementSource(mp3El); mp3Src.connect(filters[0]);
+          micGain = ctx.createGain(); micDry = ctx.createGain();
+          micLowF = ctx.createBiquadFilter(); micLowF.type = "lowshelf"; micLowF.frequency.value = 140;
+          micMidF = ctx.createBiquadFilter(); micMidF.type = "peaking"; micMidF.frequency.value = 1400;
+          micHighF = ctx.createBiquadFilter(); micHighF.type = "highshelf"; micHighF.frequency.value = 5500;
+          echoDelay = ctx.createDelay(1.0); echoFb = ctx.createGain(); echoWet = ctx.createGain();
+          revNode = ctx.createConvolver(); revNode.buffer = makeIR(ctx); revWet = ctx.createGain();
+          harmGain = ctx.createGain(); harmGain.gain.value = 0;
+          harmD1 = ctx.createDelay(0.12); harmD1.delayTime.value = 0.028;
+          harmL1 = ctx.createOscillator(); harmL1.type = "sawtooth"; harmL1.frequency.value = 3.1; harmLG1 = ctx.createGain(); harmLG1.gain.value = 0.0055; harmL1.connect(harmLG1); harmLG1.connect(harmD1.delayTime); harmL1.start();
+          harmD2 = ctx.createDelay(0.12); harmD2.delayTime.value = 0.036;
+          harmL2 = ctx.createOscillator(); harmL2.type = "triangle"; harmL2.frequency.value = 4.8; harmLG2 = ctx.createGain(); harmLG2.gain.value = 0.0068; harmL2.connect(harmLG2); harmLG2.connect(harmD2.delayTime); harmL2.start();
+          harmD1.connect(harmGain); harmD2.connect(harmGain); harmGain.connect(filters[0]);
+          echoDelay.connect(echoFb); echoFb.connect(echoDelay); echoDelay.connect(echoWet); echoWet.connect(filters[0]);
+          revNode.connect(revWet); revWet.connect(filters[0]);
+          micGain.connect(micLowF); micLowF.connect(micMidF); micMidF.connect(micHighF);
+          micHighF.connect(micDry); micDry.connect(filters[0]); micHighF.connect(echoDelay); micHighF.connect(revNode); micHighF.connect(harmD1); micHighF.connect(harmD2);
+        }
+        if (ctx.state === "suspended") await ctx.resume();
+        ready = true; updateQuickTone(); updateVocalFx(); applyAudio();
+      } catch (e) {}
+    }
+
+    function selectVocalPad(padId) {
+      activeVocalPad = padId;
+      document.querySelectorAll("#vocalPadGrid button").forEach((b) => b.classList.toggle("btn-gold", b.getAttribute("data-vpad") === padId));
+      const presets = {
+        HARMONY_3RD:   { label: "HARMONY SUARA 2 (+3RD)", harm: 45, em: 26, et: 240, rm: 35, ef: 30, lo: 0,  mi: 3, hi: 3, f1: 3.1, d1: 0.0055, f2: 1.0, d2: 0 },
+        HARMONY_5TH:   { label: "HARMONY SUARA 3 (+5TH)", harm: 50, em: 28, et: 250, rm: 38, ef: 32, lo: 0,  mi: 3, hi: 3, f1: 4.8, d1: 0.0068, f2: 1.0, d2: 0 },
+        DUET_CHOIR:    { label: "DUET CHOIR PADUAN SUARA", harm: 60, em: 32, et: 270, rm: 48, ef: 35, lo: 1,  mi: 2, hi: 3, f1: 3.1, d1: 0.0055, f2: 4.8, d2: 0.0068 },
+        OCTAVE_BASS:   { label: "OCTAVE LOW NGEBASS",     harm: 55, em: 20, et: 220, rm: 30, ef: 25, lo: 5,  mi: 1, hi: 1, f1: 1.7, d1: 0.0110, f2: 1.0, d2: 0 },
+        KARAOKE_HALL:  { label: "KARAOKE HALL EMPUK",     harm: 0,  em: 30, et: 260, rm: 38, ef: 34, lo: 1,  mi: 2, hi: 2, f1: 3.1, d1: 0,      f2: 1.0, d2: 0 },
+        CONCERT_STAGE: { label: "CONCERT PANGGUNG LIVE",  harm: 20, em: 38, et: 310, rm: 55, ef: 40, lo: 1,  mi: 3, hi: 4, f1: 3.4, d1: 0.0045, f2: 1.0, d2: 0 },
+        DANGDUT_ECHO:  { label: "DANGDUT CENGKOK ECHO",   harm: 15, em: 46, et: 340, rm: 42, ef: 48, lo: 0,  mi: 4, hi: 3, f1: 3.8, d1: 0.0040, f2: 1.0, d2: 0 },
+        STUDIO_PRO:    { label: "STUDIO PRO BENING",      harm: 0,  em: 14, et: 190, rm: 22, ef: 20, lo: -1, mi: 2, hi: 4, f1: 3.1, d1: 0,      f2: 1.0, d2: 0 },
+        MC_PODCAST:    { label: "MC / RADIO SUARA TEGAS", harm: 0,  em: 6,  et: 140, rm: 10, ef: 10, lo: 3,  mi: 3, hi: 2, f1: 3.1, d1: 0,      f2: 1.0, d2: 0 },
+        DRY_NATURAL:   { label: "ASLI DRY TANPA EFEK",    harm: 0,  em: 0,  et: 200, rm: 0,  ef: 0,  lo: 0,  mi: 0, hi: 0, f1: 3.1, d1: 0,      f2: 1.0, d2: 0 }
+      };
+      const p = presets[padId] || presets.KARAOKE_HALL;
+      document.getElementById("activeVocalPadLbl").textContent = p.label;
+      document.getElementById("harmMix").value = p.harm; document.getElementById("echoMix").value = p.em; document.getElementById("echoTime").value = p.et;
+      document.getElementById("revMix").value = p.rm; document.getElementById("echoFb").value = p.ef; document.getElementById("micLow").value = p.lo; document.getElementById("micMid").value = p.mi; document.getElementById("micHigh").value = p.hi;
+      if (ctx && ready && harmL1 && harmL2) { const now = ctx.currentTime; harmL1.frequency.setTargetAtTime(p.f1, now, 0.03); harmLG1.gain.setTargetAtTime(p.d1, now, 0.03); harmL2.frequency.setTargetAtTime(p.f2, now, 0.03); harmLG2.gain.setTargetAtTime(p.d2, now, 0.03); }
+      updateVocalFx();
+    }
+
+    function updateVocalFx() {
+      const hm = Number(document.getElementById("harmMix")?.value || 0), em = Number(document.getElementById("echoMix").value), et = Number(document.getElementById("echoTime").value), rm = Number(document.getElementById("revMix").value), ef = Number(document.getElementById("echoFb").value), lo = Number(document.getElementById("micLow").value), mi = Number(document.getElementById("micMid").value), hi = Number(document.getElementById("micHigh").value);
+      document.getElementById("harmMixLbl").textContent = `${hm}%`; document.getElementById("echoMixLbl").textContent = `${em}%`; document.getElementById("echoTimeLbl").textContent = `${et} ms`; document.getElementById("revMixLbl").textContent = `${rm}%`; document.getElementById("echoFbLbl").textContent = `${ef}%`;
+      document.getElementById("micLowLbl").textContent = `${lo > 0 ? "+" : ""}${lo} dB`; document.getElementById("micMidLbl").textContent = `${mi > 0 ? "+" : ""}${mi} dB`; document.getElementById("micHighLbl").textContent = `${hi > 0 ? "+" : ""}${hi} dB`;
+      if (!ctx || !ready) return; const now = ctx.currentTime;
+      micDry.gain.setTargetAtTime(asliOn ? 1 : 0, now, 0.02); if (harmGain) harmGain.gain.setTargetAtTime((hm / 100) * 0.7, now, 0.03);
+      echoWet.gain.setTargetAtTime((em / 100) * 0.7, now, 0.02); echoDelay.delayTime.setTargetAtTime(et / 1000, now, 0.02); echoFb.gain.setTargetAtTime(ef / 100, now, 0.02); revWet.gain.setTargetAtTime((rm / 100) * 0.7, now, 0.02);
+      micLowF.gain.setTargetAtTime(lo, now, 0.02); micMidF.gain.setTargetAtTime(mi, now, 0.02); micHighF.gain.setTargetAtTime(hi, now, 0.02);
+    }
+
+    function applyAudio() {
+      if (!ctx || !ready) return; const now = ctx.currentTime;
+      CHANNELS.forEach((ch, i) => { if (filters[i]) filters[i].gain.setTargetAtTime(ch.on ? ch.gain : 0, now, 0.02); });
+      if (djSweepF) djSweepF.frequency.setTargetAtTime(djFilterFreq, now, 0.02);
+      if (limiter) { limiter.threshold.setTargetAtTime(overThresh, now, 0.02); limiter.ratio.setTargetAtTime(limitOn ? 20 : 1, now, 0.02); }
+      const panL = xfade > 0 ? Math.max(0.25, 1 - xfade * 0.075) : 1;
+      const panR = xfade < 0 ? Math.max(0.25, 1 + xfade * 0.075) : 1;
+      if (gL && gR) {
+        gL.gain.setTargetAtTime((mainMute ? 0 : Math.pow(10, masterL / 20)) * panL, now, 0.02);
+        gR.gain.setTargetAtTime((mainMute ? 0 : Math.pow(10, masterR / 20)) * panR, now, 0.02);
+      }
+    }
+
+    function updateBpm(v) {
+      bpm = Number(v);
+      const ms = Math.round(60000 / bpm);
+      document.getElementById("bpmLbl").textContent = `${bpm} BPM (${ms}ms)`;
+      document.getElementById("djStatusLbl").textContent = `BPM: ${bpm} • CROSSFADER: ${document.getElementById("xfadeLbl").textContent}`;
+      if (beatOn) { clearInterval(beatTimer); beatTimer = setInterval(tickBeat, ms); }
+    }
+    function updateCrossfader(v) {
+      xfade = Number(v);
+      const lbl = xfade === 0 ? "CENTER" : (xfade > 0 ? `DECK B +${xfade}` : `DECK A ${xfade}`);
+      document.getElementById("xfadeLbl").textContent = lbl;
+      document.getElementById("djStatusLbl").textContent = `BPM: ${bpm} • CROSSFADER: ${lbl}`;
+      applyAudio();
+    }
+    function updateDjFilter(v) {
+      djFilterFreq = Number(v);
+      document.getElementById("djFilterLbl").textContent = djFilterFreq >= 19500 ? "OPEN (20kHz)" : `${fmtF(djFilterFreq)}`;
+      applyAudio();
+    }
+    function resetDj() {
+      document.getElementById("bpmSlider").value = 128; updateBpm(128);
+      document.getElementById("xfadeSlider").value = 0; updateCrossfader(0);
+      document.getElementById("djFilterSlider").value = 20000; updateDjFilter(20000);
+    }
+    function tickBeat() {
+      if (!ctx || ctx.state !== "running") return;
+      playSfx(beatStep % 2 === 0 ? "KICK" : "HIHAT");
+      beatStep = (beatStep + 1) % 4;
+    }
+
+    function toggleAsli() { asliOn = !asliOn; const b = document.getElementById("btnAsli"); if (b) { b.textContent = `ASLI: ${asliOn ? "ON" : "OFF"}`; b.classList.toggle("btn-blue", asliOn); } updateVocalFx(); }
+    async function toggleMic() {
+      if (!ready) await startAudio(); const b = document.getElementById("btnMic");
+      if (!micOn) {
+        try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); micSrc = ctx.createMediaStreamSource(micStream); micSrc.connect(micGain); micOn = true; if (b) { b.textContent = "MIC LIVE"; b.classList.add("btn-red"); } } catch (_) {}
+      } else { try { micSrc?.disconnect(); } catch (_) {} micStream?.getTracks().forEach((t) => t.stop()); micSrc = micStream = null; micOn = false; if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-red"); } }
+    }
+    async function loadMp3(e) { const f = e.target.files?.[0]; if (!f) return; if (!ready) await startAudio(); mp3El.src = URL.createObjectURL(f); document.getElementById("nowPlayingLbl").textContent = `Memutar: ${f.name}`; await mp3El.play(); document.getElementById("btnPauseMp3").textContent = "PAUSE"; }
+    async function toggleMp3() { if (!mp3El.src) return; if (!ready) await startAudio(); if (mp3El.paused) { await mp3El.play(); document.getElementById("btnPauseMp3").textContent = "PAUSE"; } else { mp3El.pause(); document.getElementById("btnPauseMp3").textContent = "PLAY"; } }
+    async function toggleBeat() {
+      if (!ready) await startAudio();
+      const b1 = document.getElementById("btnBeat"), b2 = document.getElementById("btnDjBeat");
+      if (beatOn) { clearInterval(beatTimer); beatOn = false; b1?.classList.remove("btn-blue"); b2?.classList.remove("btn-gold"); return; }
+      beatOn = true; beatStep = 0; b1?.classList.add("btn-blue"); b2?.classList.add("btn-gold");
+      beatTimer = setInterval(tickBeat, Math.round(60000 / bpm));
+    }
+    async function playSfx(type) {
+      if (!ready) await startAudio(); const now = ctx.currentTime; const o = ctx.createOscillator(), g = ctx.createGain();
+      if (type === "KICK" || type === "DROP") { o.frequency.setValueAtTime(type === "DROP" ? 185 : 145, now); o.frequency.exponentialRampToValueAtTime(38, now + (type === "DROP" ? 0.5 : 0.16)); g.gain.setValueAtTime(0.55, now); g.gain.exponentialRampToValueAtTime(0.001, now + (type === "DROP" ? 0.55 : 0.2)); }
+      else if (type === "SIREN") { o.type = "sawtooth"; o.frequency.setValueAtTime(520, now); o.frequency.linearRampToValueAtTime(980, now + 0.22); o.frequency.linearRampToValueAtTime(520, now + 0.44); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.48); }
+      else if (type === "HIHAT") { o.type = "square"; o.frequency.setValueAtTime(7800, now); g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.05); }
+      else if (type === "CLAP") { o.type = "sawtooth"; o.frequency.setValueAtTime(1400, now); g.gain.setValueAtTime(0.2, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09); }
+      else if (type === "LASER") { o.type = "sawtooth"; o.frequency.setValueAtTime(1400, now); o.frequency.exponentialRampToValueAtTime(180, now + 0.25); g.gain.setValueAtTime(0.2, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.27); }
+      else if (type === "HORN") { o.type = "sawtooth"; o.frequency.setValueAtTime(440, now); g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.35); }
+      else { o.type = "triangle"; o.frequency.setValueAtTime(280, now); o.frequency.exponentialRampToValueAtTime(110, now + 0.1); g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12); }
+      o.connect(g); g.connect(filters[0]); o.start(now); o.stop(now + 0.6);
+    }
+    function playYoutube() { const raw = (document.getElementById("ytInput").value || "").trim(); const m = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/); if (m) { const f = document.getElementById("ytFrame"); f.src = `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`; f.classList.remove("hidden"); document.getElementById("ytEmpty").classList.add("hidden"); } else if (raw) { window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}`, "_blank", "noopener,noreferrer"); } }
+    function openYtTab() { const raw = (document.getElementById("ytInput").value || "").trim(); window.open(raw ? `https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}` : "https://m.youtube.com", "_blank", "noopener,noreferrer"); }
+    async function captureTab() { if (!ready) await startAudio(); try { const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }); const tracks = stream.getAudioTracks(); if (!tracks.length) { stream.getTracks().forEach((t) => t.stop()); return; } ctx.createMediaStreamSource(new MediaStream(tracks)).connect(filters[0]); } catch (_) {} }
+    async function scanSoundcard() { if (!navigator.mediaDevices?.enumerateDevices) return; try { const devs = await navigator.mediaDevices.enumerateDevices(); const inS = document.getElementById("scIn"), outS = document.getElementById("scOut"); inS.innerHTML = `<option value="">Default Microphone</option>`; outS.innerHTML = `<option value="">Default Output</option>`; devs.forEach((d, i) => { const opt = document.createElement("option"); opt.value = d.deviceId; opt.textContent = d.label || `${d.kind} ${i + 1}`; if (d.kind === "audioinput") inS.appendChild(opt); if (d.kind === "audiooutput") outS.appendChild(opt); }); } catch (_) {} }
+    function resetAll() { applyPreset("FLAT"); setMasterBoth(-12.0); resetDj(); overThresh = -4.0; document.getElementById("overSlider").value = -4; document.getElementById("overThreshLbl").textContent = "-4.0 dB"; }
+
+    function drawRta() {
+      const c = document.getElementById("rtaCanvas");
+      if (analyser && ready && ctx) {
+        const td = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(td);
+        let peak = 0; for (let i = 0; i < td.length; i++) { const a = Math.abs(td[i]); if (a > peak) peak = a; }
+        const db = peak > 0.0001 ? 20 * Math.log10(peak) : -60;
+        const dbEl = document.getElementById("stabilDb"), titleEl = document.getElementById("stabilTitle"), orbEl = document.getElementById("ledStabilOrb");
+        if (stabilOn) {
+          const limitLin = Math.pow(10, overThresh / 20);
+          if (peak > limitLin * 0.9) { autoDuck = Math.max(0.55, autoDuck - 0.08); if (titleEl) { titleEl.textContent = "AUTO LIMIT!"; titleEl.className = "text-[11px] font-black text-yellow-400 uppercase"; } if (orbEl) orbEl.style.filter = "hue-rotate(155deg) brightness(1.2)"; }
+          else { autoDuck = Math.min(1.0, autoDuck + 0.015); if (titleEl) { titleEl.textContent = "STABIL!"; titleEl.className = "text-[11px] font-black text-blue-400 uppercase"; } if (orbEl) orbEl.style.filter = "none"; }
+          const panL = xfade > 0 ? Math.max(0.25, 1 - xfade * 0.075) : 1, panR = xfade < 0 ? Math.max(0.25, 1 + xfade * 0.075) : 1;
+          if (gL && gR) { gL.gain.setTargetAtTime((mainMute ? 0 : Math.pow(10, masterL / 20)) * autoDuck * panL, ctx.currentTime, 0.02); gR.gain.setTargetAtTime((mainMute ? 0 : Math.pow(10, masterR / 20)) * autoDuck * panR, ctx.currentTime, 0.02); }
+        }
+        if (dbEl) dbEl.textContent = db <= -55 ? "STANDBY" : `${db.toFixed(1)} dB`;
+      }
+      if (c && analyser && ready && !document.getElementById("view-30ch").classList.contains("hidden")) {
+        const r = c.getBoundingClientRect();
+        if (c.width !== Math.floor(r.width) || c.height !== Math.floor(r.height)) { c.width = Math.max(100, Math.floor(r.width)); c.height = Math.max(40, Math.floor(r.height)); }
+        const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
+        const bins = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(bins);
+        const n = 30, bw = c.width / n;
+        for (let i = 0; i < n; i++) { const m = (bins[Math.floor((i / n) * bins.length * 0.8)] || 0) / 255; const h = m * c.height * 0.92; g.fillStyle = m > 0.78 ? "#f43f5e" : m > 0.48 ? "#eab308" : "#3b82f6"; g.fillRect(i * bw + 1, c.height - h, Math.max(2, bw - 2), h); }
+      }
+      requestAnimationFrame(drawRta);
+    }
+
+    window.addEventListener("load", () => { buildChannels(); applyPreset("BASS_HOREG"); selectVocalPad("KARAOKE_HALL"); updateQuickTone(); updateCustomBass(); syncMasterUI(); drawRta(); });
+  </script>
+</body>
+</html>
+```
