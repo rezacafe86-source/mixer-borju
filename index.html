@@ -13,101 +13,98 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100vh;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(234,179,8,0.14) 0%, transparent 45%),
-        radial-gradient(circle at 82% 0%, rgba(37,99,235,0.16) 0%, transparent 45%),
-        #0b101b;
-      color: #f8fafc;
+      background: #0b101d;
+      color: #f1f5f9;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    .bj-card {
-      background: linear-gradient(180deg, #1b2232 0%, #111622 100%);
-      border: 1px solid rgba(234,179,8,0.28);
-      border-radius: 12px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 18px rgba(0,0,0,0.5);
+    .rc-panel {
+      background: #111827;
+      border: 1px solid #243044;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
-    .bj-inset {
-      background: #0d121d;
-      border: 1px solid #263147;
-      border-radius: 10px;
+    .rc-well {
+      background: #0d1321;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
     }
 
-    .btn-bj {
-      background: linear-gradient(180deg, #2d3a54 0%, #1e273a 100%);
-      border: 1px solid #415173;
+    .btn-rc {
+      background: #1e293b;
+      border: 1px solid #334155;
       color: #e2e8f0;
       font-weight: 800;
-      font-size: 11px;
-      border-radius: 8px;
+      font-size: 10px;
+      border-radius: 10px;
       cursor: pointer;
       transition: transform 0.08s ease;
     }
-    .btn-bj:active { transform: scale(0.96); }
+    .btn-rc:active { transform: scale(0.96); }
     .btn-gold {
       background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
-      border: 1px solid #fef08a;
-      color: #0b0f19;
-      box-shadow: 0 0 12px rgba(234,179,8,0.45);
+      border: 1px solid #fde047;
+      color: #111827;
+      box-shadow: 0 2px 8px rgba(234,179,8,0.28);
     }
-    .btn-blue {
+    .btn-blue, .btn-cyan {
       background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
       border: 1px solid #93c5fd;
-      color: #fff;
-      box-shadow: 0 0 12px rgba(59,130,246,0.42);
+      color: #f8fafc;
+      box-shadow: 0 2px 8px rgba(59,130,246,0.32);
     }
-    .btn-red {
-      background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
-      border: 1px solid #fb7185;
+    .btn-rose {
+      background: linear-gradient(180deg, #fb7185 0%, #be123c 100%);
+      border: 1px solid #fecdd3;
       color: #fff;
     }
 
-    input[type="range"].bj-slider {
+    input[type="range"].rc-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 5px;
       border-radius: 999px;
-      background: #070a10;
-      border: 1px solid #2e3b55;
+      background: #1e293b;
+      border: 1px solid #334155;
       outline: none;
     }
-    input[type="range"].bj-slider::-webkit-slider-thumb {
+    input[type="range"].rc-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 18px;
       height: 18px;
       border-radius: 5px;
-      background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
-      border: 1px solid #422006;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.75);
+      background: linear-gradient(180deg, #fde047 0%, #ca8a04 100%);
+      border: 1px solid #713f12;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.45);
       cursor: pointer;
     }
 
-    input[type="range"].bj-vfader {
+    input[type="range"].rc-vfader {
       -webkit-appearance: slider-vertical;
       appearance: slider-vertical;
-      width: 24px;
-      height: 150px;
+      width: 26px;
+      height: 148px;
       accent-color: #eab308;
       background: transparent;
       cursor: pointer;
     }
 
-    .led-blue-orb {
+    .orb-gold {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #dbeafe 0%, #3b82f6 45%, #1e3a8a 100%);
-      box-shadow: 0 0 16px rgba(59,130,246,0.85), inset 0 0 4px rgba(255,255,255,0.6);
-      border: 2px solid #93c5fd;
+      background: radial-gradient(circle at 30% 30%, #e0f2fe 0%, #60a5fa 50%, #1d4ed8 100%);
+      box-shadow: 0 0 12px rgba(96,165,250,0.55);
+      border: 2px solid #bfdbfe;
     }
 
     .no-sb::-webkit-scrollbar { height: 5px; width: 5px; }
-    .no-sb::-webkit-scrollbar-track { background: #070a10; }
-    .no-sb::-webkit-scrollbar-thumb { background: #475569; border-radius: 999px; }
+    .no-sb::-webkit-scrollbar-track { background: #0d1321; }
+    .no-sb::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
 
     body.mode-laptop .max-wrap { max-width: 1440px; }
     body.mode-miring .ch-strip { width: 112px; }
@@ -116,143 +113,152 @@
 </head>
 <body class="p-2 mode-berdiri">
 
-  <div class="max-wrap max-w-[520px] md:max-w-[1280px] mx-auto flex flex-col gap-2.5 pb-6">
+  <div class="max-wrap max-w-[540px] md:max-w-[1280px] mx-auto flex flex-col gap-2.5 pb-8">
 
-    <!-- 1. TOP HEADER CARD -->
-    <header class="bj-card p-3 flex flex-col gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-yellow-300 via-amber-500 to-yellow-600 border-2 border-[#0b101b] text-[#0b101b] font-black text-sm flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(234,179,8,0.5)]">
-          BRJ
+    <!-- 1. TOP HEADER -->
+    <header class="rc-panel p-3 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-400 to-amber-600 border border-yellow-300/60 text-[#111827] font-black text-sm flex items-center justify-center shrink-0 shadow-md">
+            BRJ
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-black tracking-wide leading-tight truncate">
+              <span class="text-yellow-400">MIXER DIGITAL</span> <span class="text-blue-400">BORJU</span>
+            </h1>
+            <p class="text-[9px] mono text-amber-200/75 tracking-wider uppercase truncate">
+              ROYAL 30-CH • L/R+FREQ • HARMONY • YT • SOUNDCARD
+            </p>
+          </div>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-black tracking-wide leading-tight truncate">
-            <span class="text-yellow-400">MIXER DIGITAL</span> <span class="text-blue-400">BORJU</span>
-          </h1>
-          <p class="text-[9px] mono text-amber-200/80 tracking-wider uppercase truncate">
-            ROYAL 30-CH • L/R+FREQ • HARMONY • YT • SOUNDCARD
-          </p>
-        </div>
+        <span id="mediaBadge" class="text-[9px] mono px-2 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+          IDLE
+        </span>
       </div>
 
       <!-- Stabil / Over / Limit Row -->
-      <div class="bj-inset px-2.5 py-2 flex items-center gap-2">
-        <div class="w-5 h-5 rounded-full bg-[#070a10] border border-blue-900 shrink-0"></div>
-        <div id="ledStabilOrb" class="led-blue-orb shrink-0"></div>
+      <div class="rc-well px-2.5 py-2 flex items-center gap-2">
+        <div id="ledStabilOrb" class="orb-gold shrink-0"></div>
         <div class="leading-tight shrink-0">
-          <div id="stabilTitle" class="text-[11px] font-black text-blue-400 uppercase">STABIL!</div>
-          <div id="stabilDb" class="text-[10px] mono text-slate-300">-12.0 dB</div>
+          <div id="stabilTitle" class="text-[11px] font-black text-blue-300 uppercase">STABIL!</div>
+          <div id="stabilDb" class="text-[10px] mono text-slate-300">STANDBY</div>
         </div>
         <div class="flex-1 min-w-[70px] flex flex-col gap-0.5 px-1">
           <div class="flex justify-between text-[9px] mono">
-            <span class="text-yellow-300 font-bold">OVER</span>
+            <span class="text-yellow-400 font-bold">OVER</span>
             <span id="overThreshLbl" class="text-slate-200">-4.0 dB</span>
           </div>
-          <input id="overSlider" type="range" min="-18" max="0" step="0.5" value="-4" class="bj-slider" oninput="setOverThresh(this.value)" />
+          <input id="overSlider" type="range" min="-18" max="0" step="0.5" value="-4" class="rc-slider" oninput="setOverThresh(this.value)" />
         </div>
-        <button id="btnLimit" type="button" onclick="toggleLimit()" class="btn-bj btn-blue px-2.5 py-1.5 text-[10px] shrink-0">LIMIT</button>
-        <button id="btnStabil" type="button" onclick="toggleStabil()" class="btn-bj btn-blue px-2 py-1 text-[9px] leading-tight shrink-0">STABIL:<br>ON</button>
-        <button type="button" onclick="resetAll()" class="btn-bj px-2.5 py-1.5 text-[10px] shrink-0">RESET</button>
+        <button id="btnLimit" type="button" onclick="toggleLimit()" class="btn-rc btn-blue px-2.5 py-1.5 text-[10px] shrink-0">LIMIT</button>
+        <button id="btnStabil" type="button" onclick="toggleStabil()" class="btn-rc btn-blue px-2 py-1 text-[9px] leading-tight shrink-0">STABIL:<br>ON</button>
+        <button type="button" onclick="resetAll()" class="btn-rc px-2.5 py-1.5 text-[10px] shrink-0">RESET</button>
       </div>
 
       <!-- Preset Row -->
-      <div class="bj-inset px-2.5 py-2 flex flex-wrap items-center gap-1.5">
+      <div class="rc-well px-2.5 py-2 flex flex-wrap items-center gap-1.5">
         <span class="text-[10px] mono font-bold text-yellow-400 mr-1">PRESET BORJU:</span>
-        <button type="button" onclick="applyPreset('BASS_HOREG')" id="pr-BASS_HOREG" class="btn-bj btn-gold px-2.5 py-1 text-[10px]">BASS HOREG</button>
-        <button type="button" onclick="applyPreset('DJ_DUGEM')" id="pr-DJ_DUGEM" class="btn-bj px-2.5 py-1 text-[10px]">DJ / DUGEM</button>
-        <button type="button" onclick="applyPreset('KARAOKE_EMPUK')" id="pr-KARAOKE_EMPUK" class="btn-bj px-2.5 py-1 text-[10px]">KARAOKE EMPUK</button>
-        <button type="button" onclick="applyPreset('VOKAL_JERNIH')" id="pr-VOKAL_JERNIH" class="btn-bj px-2.5 py-1 text-[10px]">VOKAL JERNIH</button>
-        <button type="button" onclick="applyPreset('DANGDUT')" id="pr-DANGDUT" class="btn-bj px-2.5 py-1 text-[10px]">DANGDUT</button>
-        <button type="button" onclick="applyPreset('POP_AKUSTIK')" id="pr-POP_AKUSTIK" class="btn-bj px-2.5 py-1 text-[10px]">POP / AKUSTIK</button>
-        <button type="button" onclick="applyPreset('LIVE_BAND')" id="pr-LIVE_BAND" class="btn-bj px-2.5 py-1 text-[10px]">LIVE BAND</button>
-        <button type="button" onclick="applyPreset('CERAMAH_MC')" id="pr-CERAMAH_MC" class="btn-bj px-2.5 py-1 text-[10px]">CERAMAH / MC</button>
-        <button type="button" onclick="applyPreset('OUTDOOR')" id="pr-OUTDOOR" class="btn-bj px-2.5 py-1 text-[10px]">OUTDOOR</button>
-        <button type="button" onclick="applyPreset('FLAT')" id="pr-FLAT" class="btn-bj px-2.5 py-1 text-[10px]">FLAT 0dB</button>
+        <button type="button" onclick="applyPreset('BASS_HOREG')" id="pr-BASS_HOREG" class="btn-rc btn-gold px-2.5 py-1 text-[10px]">BASS HOREG</button>
+        <button type="button" onclick="applyPreset('DJ_DUGEM')" id="pr-DJ_DUGEM" class="btn-rc px-2.5 py-1 text-[10px]">DJ / DUGEM</button>
+        <button type="button" onclick="applyPreset('KARAOKE_EMPUK')" id="pr-KARAOKE_EMPUK" class="btn-rc px-2.5 py-1 text-[10px]">KARAOKE EMPUK</button>
+        <button type="button" onclick="applyPreset('VOKAL_JERNIH')" id="pr-VOKAL_JERNIH" class="btn-rc px-2.5 py-1 text-[10px]">VOKAL JERNIH</button>
+        <button type="button" onclick="applyPreset('DANGDUT')" id="pr-DANGDUT" class="btn-rc px-2.5 py-1 text-[10px]">DANGDUT</button>
+        <button type="button" onclick="applyPreset('POP_AKUSTIK')" id="pr-POP_AKUSTIK" class="btn-rc px-2.5 py-1 text-[10px]">POP / AKUSTIK</button>
+        <button type="button" onclick="applyPreset('LIVE_BAND')" id="pr-LIVE_BAND" class="btn-rc px-2.5 py-1 text-[10px]">LIVE BAND</button>
+        <button type="button" onclick="applyPreset('CERAMAH_MC')" id="pr-CERAMAH_MC" class="btn-rc px-2.5 py-1 text-[10px]">CERAMAH / MC</button>
+        <button type="button" onclick="applyPreset('OUTDOOR')" id="pr-OUTDOOR" class="btn-rc px-2.5 py-1 text-[10px]">OUTDOOR</button>
+        <button type="button" onclick="applyPreset('FLAT')" id="pr-FLAT" class="btn-rc px-2.5 py-1 text-[10px]">FLAT 0dB</button>
       </div>
 
       <!-- Action Buttons Row -->
       <div class="flex flex-wrap items-center gap-1.5">
-        <button id="mode-miring" type="button" onclick="setLayoutMode('miring')" class="btn-bj px-2.5 py-1.5 text-[10px]">MIRING</button>
-        <button id="mode-berdiri" type="button" onclick="setLayoutMode('berdiri')" class="btn-bj btn-gold px-2.5 py-1.5 text-[10px]">BERDIRI</button>
-        <button id="mode-laptop" type="button" onclick="setLayoutMode('laptop')" class="btn-bj px-2.5 py-1.5 text-[10px]">LAPTOP</button>
-        <button id="btnAudio" type="button" onclick="startAudio()" class="btn-bj btn-blue px-2.5 py-1.5 text-[10px]">AUDIO ON</button>
-        <button id="btnBeat" type="button" onclick="toggleBeat()" class="btn-bj px-2.5 py-1.5 text-[10px]">BEAT</button>
-        <button type="button" onclick="captureTab()" class="btn-bj px-2.5 py-1.5 text-[10px]">TAB YT</button>
-        <label class="btn-bj btn-gold px-2.5 py-1.5 text-[10px] cursor-pointer">
+        <button id="mode-miring" type="button" onclick="setLayoutMode('miring')" class="btn-rc px-2.5 py-1.5 text-[10px]">MIRING</button>
+        <button id="mode-berdiri" type="button" onclick="setLayoutMode('berdiri')" class="btn-rc btn-gold px-2.5 py-1.5 text-[10px]">BERDIRI</button>
+        <button id="mode-laptop" type="button" onclick="setLayoutMode('laptop')" class="btn-rc px-2.5 py-1.5 text-[10px]">LAPTOP</button>
+        <button id="btnAudio" type="button" onclick="startAudio()" class="btn-rc btn-blue px-2.5 py-1.5 text-[10px]">AUDIO ON</button>
+        <button id="btnBeat" type="button" onclick="toggleBeat()" class="btn-rc px-2.5 py-1.5 text-[10px]">BEAT</button>
+        <button type="button" onclick="captureTab()" class="btn-rc px-2.5 py-1.5 text-[10px]">TAB YT</button>
+        <label class="btn-rc btn-gold px-2.5 py-1.5 text-[10px] cursor-pointer">
           MP3
           <input type="file" accept="audio/*" class="hidden" onchange="loadMp3(event)" />
         </label>
-        <button id="btnPauseMp3" type="button" onclick="toggleMp3()" class="btn-bj px-2.5 py-1.5 text-[10px]">PAUSE</button>
+        <label class="btn-rc btn-blue px-2.5 py-1.5 text-[10px] cursor-pointer">
+          VIDEO MP4
+          <input type="file" accept="video/mp4,video/*" class="hidden" onchange="loadMp4(event)" />
+        </label>
+        <button id="btnPauseMedia" type="button" onclick="toggleMediaPlay()" class="btn-rc px-2.5 py-1.5 text-[10px]">PAUSE</button>
       </div>
     </header>
 
     <!-- 2. MAIN MENU TABS -->
-    <nav class="bj-card px-2 py-2 flex items-center gap-1.5 overflow-x-auto no-sb">
-      <button id="tab-30ch" type="button" onclick="switchTab('30ch')" class="btn-bj btn-gold px-3 py-1.5 text-[10px] whitespace-nowrap">30 CH (L/R+FREQ)</button>
-      <button id="tab-yt" type="button" onclick="switchTab('yt')" class="btn-bj px-3 py-1.5 text-[10px] whitespace-nowrap">YOUTUBE</button>
-      <button id="tab-mic" type="button" onclick="switchTab('mic')" class="btn-bj px-3 py-1.5 text-[10px] whitespace-nowrap">MIC &amp; EFEK VOKAL</button>
-      <button id="tab-dj" type="button" onclick="switchTab('dj')" class="btn-bj px-3 py-1.5 text-[10px] whitespace-nowrap">DJ HP</button>
-      <button id="tab-sc" type="button" onclick="switchTab('sc')" class="btn-bj px-3 py-1.5 text-[10px] whitespace-nowrap">SOUNDCARD</button>
+    <nav class="rc-panel px-2 py-2 flex items-center gap-1.5 overflow-x-auto no-sb">
+      <button id="tab-30ch" type="button" onclick="switchTab('30ch')" class="btn-rc btn-gold px-3 py-1.5 text-[10px] whitespace-nowrap">30 CH (L/R+FREQ)</button>
+      <button id="tab-mp4" type="button" onclick="switchTab('mp4')" class="btn-rc px-3 py-1.5 text-[10px] whitespace-nowrap">VIDEO MP4</button>
+      <button id="tab-yt" type="button" onclick="switchTab('yt')" class="btn-rc px-3 py-1.5 text-[10px] whitespace-nowrap">YOUTUBE</button>
+      <button id="tab-mic" type="button" onclick="switchTab('mic')" class="btn-rc px-3 py-1.5 text-[10px] whitespace-nowrap">MIC &amp; EFEK VOKAL</button>
+      <button id="tab-dj" type="button" onclick="switchTab('dj')" class="btn-rc px-3 py-1.5 text-[10px] whitespace-nowrap">DJ HP</button>
+      <button id="tab-sc" type="button" onclick="switchTab('sc')" class="btn-rc px-3 py-1.5 text-[10px] whitespace-nowrap">SOUNDCARD</button>
     </nav>
 
     <!-- 3. QUICK TONE & MASTER SLIDERS -->
-    <section class="bj-card p-3 flex flex-col gap-2 text-[10px] mono">
+    <section class="rc-panel p-3 flex flex-col gap-2 text-[10px] mono">
       <div class="grid grid-cols-3 gap-2.5 items-center">
         <div class="flex items-center gap-1.5">
-          <span class="text-yellow-300 font-bold w-9">BASS</span>
-          <input id="qBass" type="range" min="-12" max="12" step="0.5" value="4.5" class="bj-slider flex-1" oninput="updateQuickTone()" />
+          <span class="text-yellow-400 font-bold w-9">BASS</span>
+          <input id="qBass" type="range" min="-12" max="12" step="0.5" value="4.5" class="rc-slider flex-1" oninput="updateQuickTone()" />
           <span id="qBassLbl" class="text-blue-300 w-10 text-right">+4.5dB</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="text-yellow-300 font-bold w-7">MID</span>
-          <input id="qMid" type="range" min="-12" max="12" step="0.5" value="-0.5" class="bj-slider flex-1" oninput="updateQuickTone()" />
+          <span class="text-yellow-400 font-bold w-7">MID</span>
+          <input id="qMid" type="range" min="-12" max="12" step="0.5" value="-0.5" class="rc-slider flex-1" oninput="updateQuickTone()" />
           <span id="qMidLbl" class="text-blue-300 w-10 text-right">-0.5dB</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="text-yellow-300 font-bold w-9">TREB</span>
-          <input id="qTreb" type="range" min="-12" max="12" step="0.5" value="1.5" class="bj-slider flex-1" oninput="updateQuickTone()" />
+          <span class="text-yellow-400 font-bold w-9">TREB</span>
+          <input id="qTreb" type="range" min="-12" max="12" step="0.5" value="1.5" class="rc-slider flex-1" oninput="updateQuickTone()" />
           <span id="qTrebLbl" class="text-blue-300 w-10 text-right">+1.5dB</span>
         </div>
       </div>
 
       <div class="grid grid-cols-3 gap-2.5 items-center">
         <div class="flex items-center gap-1.5">
-          <span class="text-yellow-300 font-bold w-11">MASTER</span>
-          <input id="qMaster" type="range" min="-36" max="6" step="0.5" value="-12" class="bj-slider flex-1" oninput="setMasterBoth(this.value)" />
+          <span class="text-yellow-400 font-bold w-11">MASTER</span>
+          <input id="qMaster" type="range" min="-36" max="6" step="0.5" value="-12" class="rc-slider flex-1" oninput="setMasterBoth(this.value)" />
           <span id="qMasterLbl" class="text-slate-200 w-12 text-right">-12.0dB</span>
         </div>
         <div class="flex items-center gap-1.5">
           <span class="text-blue-300 font-bold w-10">M-MIC</span>
-          <input id="qMMic" type="range" min="0" max="150" value="100" class="bj-slider flex-1" oninput="updateQuickTone()" />
+          <input id="qMMic" type="range" min="0" max="150" value="100" class="rc-slider flex-1" oninput="updateQuickTone()" />
           <span id="qMMicLbl" class="text-blue-300 w-9 text-right">100%</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="text-yellow-300 font-bold w-7">M-L</span>
-          <input id="qML" type="range" min="-36" max="6" step="0.5" value="-12" class="bj-slider flex-1" oninput="masterL=Number(this.value);syncMasterUI();" />
+          <span class="text-yellow-400 font-bold w-7">M-L</span>
+          <input id="qML" type="range" min="-36" max="6" step="0.5" value="-12" class="rc-slider flex-1" oninput="masterL=Number(this.value);syncMasterUI();" />
           <span id="qMLLbl" class="text-slate-200 w-12 text-right">-12.0dB</span>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <span class="text-yellow-300 font-bold w-8">M-R</span>
-        <input id="qMR" type="range" min="-36" max="6" step="0.5" value="-12" class="bj-slider flex-1" oninput="masterR=Number(this.value);syncMasterUI();" />
+        <span class="text-yellow-400 font-bold w-8">M-R</span>
+        <input id="qMR" type="range" min="-36" max="6" step="0.5" value="-12" class="rc-slider flex-1" oninput="masterR=Number(this.value);syncMasterUI();" />
         <span id="qMRLbl" class="text-slate-200 w-12 text-right">-12.0dB</span>
-        <button id="btnMainOn" type="button" onclick="toggleMainMute()" class="btn-bj btn-blue px-3 py-1 text-[10px]">MAIN ON</button>
+        <button id="btnMainOn" type="button" onclick="toggleMainMute()" class="btn-rc btn-blue px-3 py-1 text-[10px]">MAIN ON</button>
       </div>
 
-      <div class="bj-inset p-2 flex flex-col gap-1.5 border border-yellow-500/30">
+      <div class="rc-well p-2 flex flex-col gap-1.5 border border-slate-700/60">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-black text-yellow-400 uppercase tracking-wide">MODE BASS (SETEL SENDIRI)</span>
-          <button id="btnBassMode" type="button" onclick="toggleBassMode()" class="btn-bj btn-blue px-2.5 py-0.5 text-[9px]">BASS: ON</button>
+          <button id="btnBassMode" type="button" onclick="toggleBassMode()" class="btn-rc btn-blue px-2.5 py-0.5 text-[9px]">BASS: ON</button>
         </div>
         <div class="grid grid-cols-2 gap-2.5 items-center">
           <div class="flex items-center gap-1.5">
             <span class="text-slate-300 font-bold w-8">FREQ</span>
-            <input id="customBassFreq" type="range" min="35" max="200" step="5" value="80" class="bj-slider flex-1" oninput="updateCustomBass()" />
-            <span id="customBassFreqLbl" class="text-yellow-300 w-10 text-right">80Hz</span>
+            <input id="customBassFreq" type="range" min="35" max="200" step="5" value="80" class="rc-slider flex-1" oninput="updateCustomBass()" />
+            <span id="customBassFreqLbl" class="text-yellow-400 w-10 text-right">80Hz</span>
           </div>
           <div class="flex items-center gap-1.5">
             <span class="text-slate-300 font-bold w-10">BOOST</span>
-            <input id="customBassBoost" type="range" min="-12" max="15" step="0.5" value="4.5" class="bj-slider flex-1" oninput="updateCustomBass()" />
+            <input id="customBassBoost" type="range" min="-12" max="15" step="0.5" value="4.5" class="rc-slider flex-1" oninput="updateCustomBass()" />
             <span id="customBassBoostLbl" class="text-blue-300 w-11 text-right">+4.5dB</span>
           </div>
         </div>
@@ -260,186 +266,219 @@
     </section>
 
     <!-- 4. MASTER VOLUME BOX -->
-    <section class="bj-card p-3 border-yellow-500/40 flex flex-col gap-2">
+    <section class="rc-panel p-3 border-amber-400/35 flex flex-col gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-3.5 h-3.5 rounded-full bg-yellow-400 shadow-[0_0_10px_#eab308] shrink-0"></div>
-        <span class="text-xs font-black text-yellow-300 uppercase whitespace-nowrap">MASTER VOLUME</span>
-        <input id="bigMasterSlider" type="range" min="-36" max="6" step="0.5" value="-12" class="bj-slider flex-1" oninput="setMasterBoth(this.value)" />
-        <span id="bigMasterLbl" class="text-sm mono font-black text-yellow-300 w-16 text-right">-12.0 dB</span>
+        <div class="w-3.5 h-3.5 rounded-full bg-yellow-400 shadow-[0_0_8px_#facc15] shrink-0"></div>
+        <span class="text-xs font-black text-yellow-400 uppercase whitespace-nowrap">MASTER VOLUME</span>
+        <input id="bigMasterSlider" type="range" min="-36" max="6" step="0.5" value="-12" class="rc-slider flex-1" oninput="setMasterBoth(this.value)" />
+        <span id="bigMasterLbl" class="text-sm mono font-black text-yellow-400 w-16 text-right">-12.0 dB</span>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="setMasterBoth(0)" class="btn-bj px-3 py-1 text-[10px] mono">0 dB</button>
-        <button type="button" onclick="setMasterBoth(-6)" class="btn-bj px-3 py-1 text-[10px] mono">-6 dB</button>
-        <button type="button" onclick="setMasterBoth(-12)" class="btn-bj px-3 py-1 text-[10px] mono">-12 dB</button>
-        <button id="btnMuteBox" type="button" onclick="toggleMainMute()" class="btn-bj px-3 py-1 text-[10px] text-rose-300">MUTE</button>
+        <button type="button" onclick="setMasterBoth(0)" class="btn-rc px-3 py-1 text-[10px] mono">0 dB</button>
+        <button type="button" onclick="setMasterBoth(-6)" class="btn-rc px-3 py-1 text-[10px] mono">-6 dB</button>
+        <button type="button" onclick="setMasterBoth(-12)" class="btn-rc px-3 py-1 text-[10px] mono">-12 dB</button>
+        <button id="btnMuteBox" type="button" onclick="toggleMainMute()" class="btn-rc px-3 py-1 text-[10px] text-rose-300">MUTE</button>
       </div>
     </section>
 
     <!-- TAB 1: 30 CH -->
-    <section id="view-30ch" class="bj-card p-3 flex flex-col gap-2">
+    <section id="view-30ch" class="rc-panel p-3 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2 text-[10px] mono">
-        <span class="text-yellow-300 font-bold shrink-0">SPECTRUM RTA (30-BAND LIVE)</span>
-        <span id="nowPlayingLbl" class="text-blue-300 truncate">Siap • Geser 30 channel ke samping</span>
+        <span class="text-yellow-400 font-bold shrink-0">SPECTRUM RTA (30-BAND LIVE)</span>
+        <span id="nowPlayingLbl" class="text-blue-300 truncate">Siap • MP3, MP4 &amp; 30 Channel aktif</span>
       </div>
-      <canvas id="rtaCanvas" class="w-full h-[64px] bg-[#070a10] rounded-lg border border-slate-800 block"></canvas>
+      <canvas id="rtaCanvas" class="w-full h-[68px] bg-[#0b101d] rounded-xl border border-slate-800 block"></canvas>
       <div id="channelBank" class="flex gap-2 overflow-x-auto no-sb pt-1 pb-2"></div>
     </section>
 
-    <!-- TAB 2: YOUTUBE -->
-    <section id="view-yt" class="hidden bj-card p-3 flex flex-col gap-2.5">
-      <div class="flex gap-1.5">
-        <input id="ytInput" type="text" placeholder="Cari lagu atau tempel link YouTube..." class="flex-1 bg-[#070a10] border border-slate-700 focus:border-yellow-400 rounded-lg px-2.5 py-1.5 text-xs mono text-white outline-none" onkeydown="if(event.key==='Enter') playYoutube()" />
-        <button type="button" onclick="playYoutube()" class="btn-bj btn-gold px-3 py-1.5 text-[10px]">PUTAR</button>
-        <button type="button" onclick="openYtTab()" class="btn-bj px-2.5 py-1.5 text-[10px]">↗</button>
+    <!-- TAB 2: VIDEO MP4 -->
+    <section id="view-mp4" class="hidden rc-panel p-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+        <div>
+          <span class="text-xs font-black text-yellow-400 uppercase">PLAYER VIDEO MP4 (ROUTING 30-CH MIXER)</span>
+          <div id="mp4TitleLbl" class="text-[10px] mono text-slate-400">Belum ada file MP4 dipilih</div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="btn-rc btn-blue px-3 py-1.5 text-[10px] cursor-pointer">
+            PILIH MP4
+            <input type="file" accept="video/mp4,video/*" class="hidden" onchange="loadMp4(event)" />
+          </label>
+          <button type="button" onclick="toggleFullscreenMp4()" class="btn-rc px-2.5 py-1.5 text-[10px]">FULLSCREEN</button>
+        </div>
       </div>
-      <div class="relative w-full aspect-video bg-[#070a10] border border-slate-700 rounded-xl overflow-hidden">
+
+      <div class="relative w-full aspect-video bg-[#0b101d] border border-slate-700 rounded-xl overflow-hidden flex items-center justify-center">
+        <video id="mp4Player" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata"></video>
+        <div id="mp4Empty" class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center text-center p-4 bg-[#0b101d]/85">
+          <span class="text-xs font-black text-yellow-400 uppercase">LAYAR VIDEO MP4 BORJU</span>
+          <span class="text-[10px] text-slate-400 mt-1">Pilih file .mp4 — audio video otomatis masuk ke EQ 30-CH, Bass &amp; Limiter.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: YOUTUBE -->
+    <section id="view-yt" class="hidden rc-panel p-3 flex flex-col gap-2.5">
+      <div class="flex gap-1.5">
+        <input id="ytInput" type="text" placeholder="Cari lagu atau tempel link YouTube..." class="flex-1 bg-[#0b101d] border border-slate-700 focus:border-blue-400 rounded-lg px-2.5 py-1.5 text-xs mono text-white outline-none" onkeydown="if(event.key==='Enter') playYoutube()" />
+        <button type="button" onclick="playYoutube()" class="btn-rc btn-gold px-3 py-1.5 text-[10px]">PUTAR</button>
+        <button type="button" onclick="openYtTab()" class="btn-rc px-2.5 py-1.5 text-[10px]">↗</button>
+      </div>
+      <div class="relative w-full aspect-video bg-[#0b101d] border border-slate-700 rounded-xl overflow-hidden">
         <div id="ytEmpty" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-          <span class="text-xs font-black text-yellow-300 uppercase">LAYAR KARAOKE YOUTUBE 16:9</span>
+          <span class="text-xs font-black text-blue-300 uppercase">LAYAR KARAOKE YOUTUBE 16:9</span>
           <span class="text-[10px] text-slate-400 mt-1">Ketik judul lagu lalu tekan PUTAR, atau tempel link YouTube.</span>
         </div>
         <iframe id="ytFrame" class="hidden w-full h-full" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
     </section>
 
-    <!-- TAB 3: MIC & EFEK VOKAL -->
-    <section id="view-mic" class="hidden bj-card p-3 flex flex-col gap-3">
-      <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
-        <span class="text-xs font-black text-yellow-300 uppercase">MIC &amp; VOCAL HARMONY</span>
+    <!-- TAB 4: MIC & EFEK VOKAL -->
+    <section id="view-mic" class="hidden rc-panel p-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <span class="text-xs font-black text-yellow-400 uppercase">MIC &amp; VOCAL HARMONY</span>
         <div class="flex items-center gap-1.5">
-          <button id="btnAsli" type="button" onclick="toggleAsli()" class="btn-bj btn-blue px-3 py-1 text-[10px]">ASLI: ON</button>
-          <button id="btnMic" type="button" onclick="toggleMic()" class="btn-bj px-3 py-1 text-[10px]">MIC OFF</button>
+          <button id="btnAsli" type="button" onclick="toggleAsli()" class="btn-rc btn-blue px-3 py-1 text-[10px]">ASLI: ON</button>
+          <button id="btnMic" type="button" onclick="toggleMic()" class="btn-rc px-3 py-1 text-[10px]">MIC OFF</button>
         </div>
       </div>
 
-      <div id="micStatusLbl" class="text-[10px] mono text-slate-300 bg-[#070a10] border border-slate-800 rounded-lg px-2.5 py-1.5">
-        Status Mic: Siap (pilih H500 / Soundcard di tab SOUNDCARD lalu tekan MIC OFF)
+      <div id="micStatusLbl" class="text-[10px] mono text-slate-300 bg-[#0b101d] border border-slate-800 rounded-lg px-2.5 py-1.5">
+        Status Mic: Siap (pilih Soundcard di tab SOUNDCARD lalu tekan MIC OFF)
       </div>
 
-      <div class="bj-inset p-3 flex flex-col gap-2.5 border border-yellow-500/30">
+      <div class="rc-well p-2.5 flex flex-col gap-1.5 border border-slate-700/60">
+        <div class="flex items-center justify-between text-[10px] mono">
+          <span class="text-blue-300 font-bold">SPECTRUM VOKAL MIC (LIVE)</span>
+          <span id="micPeakLbl" class="text-yellow-400">STANDBY</span>
+        </div>
+        <canvas id="micRtaCanvas" class="w-full h-[54px] bg-[#0b101d] rounded-lg border border-slate-800 block"></canvas>
+      </div>
+
+      <div class="rc-well p-3 flex flex-col gap-2.5 border border-slate-700/60">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-black text-yellow-400 uppercase tracking-wide">PAD EFEK VOKAL &amp; HARMONY</span>
           <span id="activeVocalPadLbl" class="text-[10px] mono font-bold text-blue-300">KARAOKE HALL</span>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="vocalPadGrid">
-          <button type="button" data-vpad="HARMONY_3RD" onclick="selectVocalPad('HARMONY_3RD')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">HARMONY<br><span class="text-[8px] font-normal text-amber-200">SUARA 2 (+3RD)</span></button>
-          <button type="button" data-vpad="HARMONY_5TH" onclick="selectVocalPad('HARMONY_5TH')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">HARMONY<br><span class="text-[8px] font-normal text-amber-200">SUARA 3 (+5TH)</span></button>
-          <button type="button" data-vpad="DUET_CHOIR" onclick="selectVocalPad('DUET_CHOIR')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">DUET CHOIR<br><span class="text-[8px] font-normal text-amber-200">PADUAN SUARA</span></button>
-          <button type="button" data-vpad="OCTAVE_BASS" onclick="selectVocalPad('OCTAVE_BASS')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">OCTAVE LOW<br><span class="text-[8px] font-normal text-amber-200">SUARA NGEBASS</span></button>
-          <button type="button" data-vpad="KARAOKE_HALL" onclick="selectVocalPad('KARAOKE_HALL')" class="btn-bj btn-gold py-2.5 px-2 text-[10px] leading-tight">KARAOKE<br><span class="text-[8px] font-normal">HALL EMPUK</span></button>
-          <button type="button" data-vpad="CONCERT_STAGE" onclick="selectVocalPad('CONCERT_STAGE')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">CONCERT<br><span class="text-[8px] font-normal text-amber-200">PANGGUNG LIVE</span></button>
-          <button type="button" data-vpad="DANGDUT_ECHO" onclick="selectVocalPad('DANGDUT_ECHO')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">DANGDUT<br><span class="text-[8px] font-normal text-amber-200">CENGKOK ECHO</span></button>
-          <button type="button" data-vpad="STUDIO_PRO" onclick="selectVocalPad('STUDIO_PRO')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">STUDIO PRO<br><span class="text-[8px] font-normal text-amber-200">REKAMAN BENING</span></button>
-          <button type="button" data-vpad="MC_PODCAST" onclick="selectVocalPad('MC_PODCAST')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">MC / RADIO<br><span class="text-[8px] font-normal text-amber-200">SUARA TEGAS</span></button>
-          <button type="button" data-vpad="DRY_NATURAL" onclick="selectVocalPad('DRY_NATURAL')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">ASLI DRY<br><span class="text-[8px] font-normal text-amber-200">TANPA EFEK</span></button>
+          <button type="button" data-vpad="HARMONY_3RD" onclick="selectVocalPad('HARMONY_3RD')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">HARMONY<br><span class="text-[8px] font-normal text-slate-300">SUARA 2 (+3RD)</span></button>
+          <button type="button" data-vpad="HARMONY_5TH" onclick="selectVocalPad('HARMONY_5TH')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">HARMONY<br><span class="text-[8px] font-normal text-slate-300">SUARA 3 (+5TH)</span></button>
+          <button type="button" data-vpad="DUET_CHOIR" onclick="selectVocalPad('DUET_CHOIR')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">DUET CHOIR<br><span class="text-[8px] font-normal text-slate-300">PADUAN SUARA</span></button>
+          <button type="button" data-vpad="OCTAVE_BASS" onclick="selectVocalPad('OCTAVE_BASS')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">OCTAVE LOW<br><span class="text-[8px] font-normal text-slate-300">SUARA NGEBASS</span></button>
+          <button type="button" data-vpad="KARAOKE_HALL" onclick="selectVocalPad('KARAOKE_HALL')" class="btn-rc btn-gold py-2.5 px-2 text-[10px] leading-tight">KARAOKE<br><span class="text-[8px] font-normal">HALL EMPUK</span></button>
+          <button type="button" data-vpad="CONCERT_STAGE" onclick="selectVocalPad('CONCERT_STAGE')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">CONCERT<br><span class="text-[8px] font-normal text-slate-300">PANGGUNG LIVE</span></button>
+          <button type="button" data-vpad="DANGDUT_ECHO" onclick="selectVocalPad('DANGDUT_ECHO')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">DANGDUT<br><span class="text-[8px] font-normal text-slate-300">CENGKOK ECHO</span></button>
+          <button type="button" data-vpad="STUDIO_PRO" onclick="selectVocalPad('STUDIO_PRO')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">STUDIO PRO<br><span class="text-[8px] font-normal text-slate-300">REKAMAN BENING</span></button>
+          <button type="button" data-vpad="MC_PODCAST" onclick="selectVocalPad('MC_PODCAST')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">MC / RADIO<br><span class="text-[8px] font-normal text-slate-300">SUARA TEGAS</span></button>
+          <button type="button" data-vpad="DRY_NATURAL" onclick="selectVocalPad('DRY_NATURAL')" class="btn-rc py-2.5 px-2 text-[10px] leading-tight">ASLI DRY<br><span class="text-[8px] font-normal text-slate-300">TANPA EFEK</span></button>
         </div>
 
         <div class="flex flex-col gap-1 pt-1">
           <div class="flex justify-between text-[11px] mono">
-            <span class="text-yellow-300 font-bold">HARMONY / DUET MIX</span>
+            <span class="text-yellow-400 font-bold">HARMONY / DUET MIX</span>
             <span id="harmMixLbl" class="text-blue-300 font-bold">0%</span>
           </div>
-          <input id="harmMix" type="range" min="0" max="100" value="0" class="bj-slider" oninput="updateVocalFx()" />
+          <input id="harmMix" type="range" min="0" max="100" value="0" class="rc-slider" oninput="updateVocalFx()" />
         </div>
       </div>
 
-      <div class="bj-inset p-3.5 flex flex-col gap-3.5">
-        <h2 class="text-xs font-black text-blue-400 uppercase tracking-wide">EFEK VOKAL LENGKAP &amp; EQ MIC</h2>
-        <div class="flex flex-col gap-1.5">
-          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">ECHO MIX</span><span id="echoMixLbl" class="text-yellow-300 font-bold">30%</span></div>
-          <input id="echoMix" type="range" min="0" max="100" value="30" class="bj-slider" oninput="updateVocalFx()" />
+      <div class="rc-well p-3.5 flex flex-col gap-3">
+        <h2 class="text-xs font-black text-blue-300 uppercase tracking-wide">EFEK VOKAL LENGKAP &amp; EQ MIC</h2>
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">ECHO MIX</span><span id="echoMixLbl" class="text-yellow-400 font-bold">30%</span></div>
+          <input id="echoMix" type="range" min="0" max="100" value="30" class="rc-slider" oninput="updateVocalFx()" />
         </div>
-        <div class="flex flex-col gap-1.5">
-          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">ECHO DELAY TIME</span><span id="echoTimeLbl" class="text-yellow-300 font-bold">260 ms</span></div>
-          <input id="echoTime" type="range" min="80" max="600" value="260" class="bj-slider" oninput="updateVocalFx()" />
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">ECHO DELAY TIME</span><span id="echoTimeLbl" class="text-yellow-400 font-bold">260 ms</span></div>
+          <input id="echoTime" type="range" min="80" max="600" value="260" class="rc-slider" oninput="updateVocalFx()" />
         </div>
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-1">
           <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">REVERB HALL/ROOM</span><span id="revMixLbl" class="text-blue-300 font-bold">35%</span></div>
-          <input id="revMix" type="range" min="0" max="100" value="35" class="bj-slider" oninput="updateVocalFx()" />
+          <input id="revMix" type="range" min="0" max="100" value="35" class="rc-slider" oninput="updateVocalFx()" />
         </div>
-        <div class="flex flex-col gap-1.5">
-          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">FEEDBACK ECHO</span><span id="echoFbLbl" class="text-yellow-300 font-bold">34%</span></div>
-          <input id="echoFb" type="range" min="0" max="75" value="34" class="bj-slider" oninput="updateVocalFx()" />
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">FEEDBACK ECHO</span><span id="echoFbLbl" class="text-yellow-400 font-bold">34%</span></div>
+          <input id="echoFb" type="range" min="0" max="75" value="34" class="rc-slider" oninput="updateVocalFx()" />
         </div>
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-1">
           <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">MIC LOW</span><span id="micLowLbl" class="text-slate-200 font-bold">0 dB</span></div>
-          <input id="micLow" type="range" min="-12" max="12" value="0" class="bj-slider" oninput="updateVocalFx()" />
+          <input id="micLow" type="range" min="-12" max="12" value="0" class="rc-slider" oninput="updateVocalFx()" />
         </div>
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-1">
           <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">MIC MID</span><span id="micMidLbl" class="text-blue-300 font-bold">+2 dB</span></div>
-          <input id="micMid" type="range" min="-12" max="12" value="2" class="bj-slider" oninput="updateVocalFx()" />
+          <input id="micMid" type="range" min="-12" max="12" value="2" class="rc-slider" oninput="updateVocalFx()" />
         </div>
-        <div class="flex flex-col gap-1.5">
+        <div class="flex flex-col gap-1">
           <div class="flex justify-between text-[11px] mono"><span class="text-slate-200 font-bold">MIC HIGH (CLARITY)</span><span id="micHighLbl" class="text-blue-300 font-bold">+2 dB</span></div>
-          <input id="micHigh" type="range" min="-12" max="12" value="2" class="bj-slider" oninput="updateVocalFx()" />
+          <input id="micHigh" type="range" min="-12" max="12" value="2" class="rc-slider" oninput="updateVocalFx()" />
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: DJ HP (LENGKAP) -->
-    <section id="view-dj" class="hidden bj-card p-3 flex flex-col gap-3">
-      <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
+    <!-- TAB 5: DJ HP -->
+    <section id="view-dj" class="hidden rc-panel p-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
         <div>
-          <span class="text-xs font-black text-yellow-300 uppercase">DJ HP — DECK, PAD &amp; TEMPO</span>
+          <span class="text-xs font-black text-yellow-400 uppercase">DJ HP — DECK, PAD &amp; TEMPO</span>
           <div id="djStatusLbl" class="text-[10px] mono text-blue-300">BPM: 128 • CROSSFADER: CENTER</div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btnDjBeat" type="button" onclick="toggleBeat()" class="btn-bj btn-blue px-3 py-1 text-[10px]">BEAT ON/OFF</button>
-          <button type="button" onclick="resetDj()" class="btn-bj px-2.5 py-1 text-[10px]">RESET DJ</button>
+          <button id="btnDjBeat" type="button" onclick="toggleBeat()" class="btn-rc btn-blue px-3 py-1 text-[10px]">BEAT ON/OFF</button>
+          <button type="button" onclick="resetDj()" class="btn-rc px-2.5 py-1 text-[10px]">RESET DJ</button>
         </div>
       </div>
 
-      <div class="bj-inset p-3 flex flex-col gap-2.5">
+      <div class="rc-well p-3 flex flex-col gap-2.5">
         <div class="flex items-center justify-between text-[11px] mono">
-          <span class="text-yellow-300 font-bold">TEMPO BEAT</span>
+          <span class="text-yellow-400 font-bold">TEMPO BEAT</span>
           <span id="bpmLbl" class="text-blue-300 font-bold">128 BPM (469ms)</span>
         </div>
-        <input id="bpmSlider" type="range" min="80" max="165" value="128" class="bj-slider" oninput="updateBpm(this.value)" />
+        <input id="bpmSlider" type="range" min="80" max="165" value="128" class="rc-slider" oninput="updateBpm(this.value)" />
 
         <div class="flex items-center justify-between text-[11px] mono pt-1">
           <span class="text-slate-300 font-bold">DECK A (BASS)</span>
-          <span id="xfadeLbl" class="text-yellow-300 font-bold">CENTER</span>
+          <span id="xfadeLbl" class="text-yellow-400 font-bold">CENTER</span>
           <span class="text-slate-300 font-bold">DECK B (HIGH)</span>
         </div>
-        <input id="xfadeSlider" type="range" min="-10" max="10" value="0" class="bj-slider" oninput="updateCrossfader(this.value)" />
+        <input id="xfadeSlider" type="range" min="-10" max="10" value="0" class="rc-slider" oninput="updateCrossfader(this.value)" />
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button type="button" onclick="playSfx('KICK')" class="btn-bj btn-gold py-4 text-xs">KICK BASS</button>
-        <button type="button" onclick="playSfx('SNARE')" class="btn-bj py-4 text-xs">SNARE</button>
-        <button type="button" onclick="playSfx('HIHAT')" class="btn-bj py-4 text-xs">HI-HAT</button>
-        <button type="button" onclick="playSfx('CLAP')" class="btn-bj py-4 text-xs">CLAP DJ</button>
-        <button type="button" onclick="playSfx('SIREN')" class="btn-bj btn-red py-4 text-xs">SIREN DJ</button>
-        <button type="button" onclick="playSfx('DROP')" class="btn-bj btn-blue py-4 text-xs">BASS DROP</button>
-        <button type="button" onclick="playSfx('LASER')" class="btn-bj py-4 text-xs">LASER FX</button>
-        <button type="button" onclick="playSfx('HORN')" class="btn-bj btn-gold py-4 text-xs">AIR HORN</button>
+        <button type="button" onclick="playSfx('KICK')" class="btn-rc btn-gold py-4 text-xs">KICK BASS</button>
+        <button type="button" onclick="playSfx('SNARE')" class="btn-rc py-4 text-xs">SNARE</button>
+        <button type="button" onclick="playSfx('HIHAT')" class="btn-rc py-4 text-xs">HI-HAT</button>
+        <button type="button" onclick="playSfx('CLAP')" class="btn-rc py-4 text-xs">CLAP DJ</button>
+        <button type="button" onclick="playSfx('SIREN')" class="btn-rc btn-rose py-4 text-xs">SIREN DJ</button>
+        <button type="button" onclick="playSfx('DROP')" class="btn-rc btn-blue py-4 text-xs">BASS DROP</button>
+        <button type="button" onclick="playSfx('LASER')" class="btn-rc py-4 text-xs">LASER FX</button>
+        <button type="button" onclick="playSfx('HORN')" class="btn-rc btn-gold py-4 text-xs">AIR HORN</button>
       </div>
 
-      <div class="bj-inset p-3 flex flex-col gap-1.5">
+      <div class="rc-well p-3 flex flex-col gap-1.5">
         <div class="flex justify-between text-[11px] mono">
           <span class="text-blue-300 font-bold">DJ FILTER SWEEP</span>
-          <span id="djFilterLbl" class="text-yellow-300 font-bold">OPEN (20kHz)</span>
+          <span id="djFilterLbl" class="text-yellow-400 font-bold">OPEN (20kHz)</span>
         </div>
-        <input id="djFilterSlider" type="range" min="200" max="20000" value="20000" class="bj-slider" oninput="updateDjFilter(this.value)" />
+        <input id="djFilterSlider" type="range" min="200" max="20000" value="20000" class="rc-slider" oninput="updateDjFilter(this.value)" />
       </div>
     </section>
 
-    <!-- TAB 5: SOUNDCARD -->
-    <section id="view-sc" class="hidden bj-card p-3 flex flex-col gap-2.5">
+    <!-- TAB 6: SOUNDCARD -->
+    <section id="view-sc" class="hidden rc-panel p-3 flex flex-col gap-2.5">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-black text-yellow-300 uppercase">SOUNDCARD (USB / H500 / F999)</span>
-        <button type="button" onclick="scanSoundcard()" class="btn-bj btn-blue px-3 py-1 text-[10px]">↻ SCAN</button>
+        <span class="text-xs font-black text-blue-300 uppercase">SOUNDCARD (USB / H500 / F999)</span>
+        <button type="button" onclick="scanSoundcard()" class="btn-rc btn-blue px-3 py-1 text-[10px]">↻ SCAN</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] mono">
-        <div class="bj-inset p-2.5 space-y-1">
-          <label class="text-yellow-300 font-bold">INPUT (MIC / SOUNDCARD)</label>
-          <select id="scIn" onchange="if(micOn){ toggleMic().then(()=>toggleMic()); }" class="w-full bg-[#070a10] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
+        <div class="rc-well p-2.5 space-y-1">
+          <label class="text-yellow-400 font-bold">INPUT (MIC / SOUNDCARD)</label>
+          <select id="scIn" onchange="if(micOn){ toggleMic().then(()=>toggleMic()); }" class="w-full bg-[#0b101d] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
             <option value="">Default Microphone</option>
           </select>
         </div>
-        <div class="bj-inset p-2.5 space-y-1">
+        <div class="rc-well p-2.5 space-y-1">
           <label class="text-blue-300 font-bold">OUTPUT (SPEAKER / HEADSET)</label>
-          <select id="scOut" class="w-full bg-[#070a10] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
+          <select id="scOut" class="w-full bg-[#0b101d] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
             <option value="">Default Output</option>
           </select>
         </div>
@@ -459,15 +498,18 @@
       gain: i === 0 ? 2.5 : i === 1 ? 3.0 : i === 2 ? 4.5 : i === 3 ? 5.0 : 0,
       pan: 0, on: true
     }));
+
     let masterL = -12.0, masterR = -12.0, mainMute = false;
     let overThresh = -4.0, limitOn = true, stabilOn = true, autoDuck = 1.0;
     let asliOn = true, micOn = false, bassModeOn = true;
     let activeVocalPad = "KARAOKE_HALL";
     let bpm = 128, xfade = 0, djFilterFreq = 20000;
+
     let ctx = null, ready = false, filters = [], bassF, midF, trebF, djSweepF, limiter, gL, gR, merger, analyser;
     let mp3El = new Audio(); mp3El.crossOrigin = "anonymous";
-    let mp3Src = null, beatOn = false, beatTimer = null, beatStep = 0;
-    let micStream = null, micSrc = null, micGain, micDry, micLowF, micMidF, micHighF, echoDelay, echoFb, echoWet, revNode, revWet;
+    let mp3Src = null, mp4Src = null, activeMediaMode = "none";
+    let beatOn = false, beatTimer = null, beatStep = 0;
+    let micStream = null, micSrc = null, micAnalyser = null, micGain, micDry, micLowF, micMidF, micHighF, echoDelay, echoFb, echoWet, revNode, revWet;
     let harmGain, harmD1, harmD2, harmL1, harmL2, harmLG1, harmLG2;
 
     const fmtF = (f) => f >= 1000 ? `${(f / 1000).toFixed(f % 1000 === 0 ? 0 : 1)}kHz` : `${f}Hz`;
@@ -478,36 +520,54 @@
       CHANNELS.forEach((ch, i) => {
         const num = String(ch.id).padStart(2, "0");
         const strip = document.createElement("div");
-        strip.className = "ch-strip bj-inset p-2 flex flex-col gap-2 shrink-0";
+        strip.className = "ch-strip rc-well p-2 flex flex-col gap-2 shrink-0";
         strip.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-[11px] mono font-bold text-slate-200">CH ${num}</span>
-            <button id="chon-${i}" type="button" onclick="toggleChOn(${i})" class="btn-bj ${ch.on ? "btn-blue" : ""} px-2 py-0.5 text-[9px]">${ch.on ? "ON" : "OFF"}</button>
+            <button id="chon-${i}" type="button" onclick="toggleChOn(${i})" class="btn-rc ${ch.on ? "btn-blue" : ""} px-2 py-0.5 text-[9px]">${ch.on ? "ON" : "OFF"}</button>
           </div>
           <div class="flex flex-col gap-1">
-            <div class="flex justify-between text-[9px] mono"><span class="text-yellow-300 font-bold">FREQ</span><span id="chfl-${i}" class="text-blue-300">${fmtF(ch.freq)}</span></div>
-            <input type="range" min="25" max="20000" value="${ch.freq}" class="bj-slider" oninput="setChFreq(${i}, this.value)" />
+            <div class="flex justify-between text-[9px] mono"><span class="text-yellow-400 font-bold">FREQ</span><span id="chfl-${i}" class="text-blue-300">${fmtF(ch.freq)}</span></div>
+            <input type="range" min="25" max="20000" value="${ch.freq}" class="rc-slider" oninput="setChFreq(${i}, this.value)" />
           </div>
           <div class="flex flex-col gap-1">
-            <div class="flex justify-between text-[9px] mono"><span class="text-yellow-300 font-bold">L/R</span><span id="chpl-${i}" class="text-slate-300">${ch.pan === 0 ? "C" : (ch.pan > 0 ? "R" + ch.pan : "L" + Math.abs(ch.pan))}</span></div>
-            <input type="range" min="-10" max="10" value="${ch.pan}" class="bj-slider" oninput="setChPan(${i}, this.value)" />
+            <div class="flex justify-between text-[9px] mono"><span class="text-yellow-400 font-bold">L/R</span><span id="chpl-${i}" class="text-slate-300">${ch.pan === 0 ? "C" : (ch.pan > 0 ? "R" + ch.pan : "L" + Math.abs(ch.pan))}</span></div>
+            <input type="range" min="-10" max="10" value="${ch.pan}" class="rc-slider" oninput="setChPan(${i}, this.value)" />
           </div>
           <div class="flex items-center justify-center py-2">
-            <input type="range" min="-12" max="12" step="0.5" value="${ch.gain}" class="bj-vfader" oninput="setChGain(${i}, this.value)" />
+            <input type="range" min="-12" max="12" step="0.5" value="${ch.gain}" class="rc-vfader" oninput="setChGain(${i}, this.value)" />
           </div>
-          <div id="chgl-${i}" class="text-center text-[10px] mono font-bold text-yellow-300">${ch.gain > 0 ? "+" : ""}${ch.gain.toFixed(1)}dB</div>
+          <div id="chgl-${i}" class="text-center text-[10px] mono font-bold text-yellow-400">${ch.gain > 0 ? "+" : ""}${ch.gain.toFixed(1)}dB</div>
         `;
         bank.appendChild(strip);
       });
     }
 
-    function toggleChOn(i) { CHANNELS[i].on = !CHANNELS[i].on; const b = document.getElementById(`chon-${i}`); if (b) { b.textContent = CHANNELS[i].on ? "ON" : "OFF"; b.classList.toggle("btn-blue", CHANNELS[i].on); } applyAudio(); }
-    function setChFreq(i, v) { CHANNELS[i].freq = Number(v); document.getElementById(`chfl-${i}`).textContent = fmtF(CHANNELS[i].freq); if (ctx && filters[i]) filters[i].frequency.setTargetAtTime(CHANNELS[i].freq, ctx.currentTime, 0.02); }
-    function setChPan(i, v) { CHANNELS[i].pan = Number(v); document.getElementById(`chpl-${i}`).textContent = CHANNELS[i].pan === 0 ? "C" : (CHANNELS[i].pan > 0 ? `R${CHANNELS[i].pan}` : `L${Math.abs(CHANNELS[i].pan)}`); }
-    function setChGain(i, v) { CHANNELS[i].gain = Number(v); document.getElementById(`chgl-${i}`).textContent = `${CHANNELS[i].gain > 0 ? "+" : ""}${CHANNELS[i].gain.toFixed(1)}dB`; applyAudio(); }
+    function toggleChOn(i) {
+      CHANNELS[i].on = !CHANNELS[i].on;
+      const b = document.getElementById(`chon-${i}`);
+      if (b) { b.textContent = CHANNELS[i].on ? "ON" : "OFF"; b.classList.toggle("btn-blue", CHANNELS[i].on); }
+      applyAudio();
+    }
+    function setChFreq(i, v) {
+      CHANNELS[i].freq = Number(v);
+      document.getElementById(`chfl-${i}`).textContent = fmtF(CHANNELS[i].freq);
+      if (ctx && filters[i]) filters[i].frequency.setTargetAtTime(CHANNELS[i].freq, ctx.currentTime, 0.02);
+    }
+    function setChPan(i, v) {
+      CHANNELS[i].pan = Number(v);
+      const ch = CHANNELS[i];
+      document.getElementById(`chpl-${i}`).textContent = ch.pan === 0 ? "C" : (ch.pan > 0 ? `R${ch.pan}` : `L${Math.abs(ch.pan)}`);
+    }
+    function setChGain(i, v) {
+      CHANNELS[i].gain = Number(v);
+      const ch = CHANNELS[i];
+      document.getElementById(`chgl-${i}`).textContent = `${ch.gain > 0 ? "+" : ""}${ch.gain.toFixed(1)}dB`;
+      applyAudio();
+    }
 
     function switchTab(t) {
-      ["30ch", "yt", "mic", "dj", "sc"].forEach((id) => {
+      ["30ch", "mp4", "yt", "mic", "dj", "sc"].forEach((id) => {
         document.getElementById(`view-${id}`)?.classList.toggle("hidden", id !== t);
         document.getElementById(`tab-${id}`)?.classList.toggle("btn-gold", id === t);
       });
@@ -527,7 +587,7 @@
       document.getElementById("qML").value = masterL; document.getElementById("qMLLbl").textContent = `${masterL.toFixed(1)}dB`;
       document.getElementById("qMR").value = masterR; document.getElementById("qMRLbl").textContent = `${masterR.toFixed(1)}dB`;
       document.getElementById("bigMasterSlider").value = masterL; document.getElementById("bigMasterLbl").textContent = mainMute ? "MUTE" : `${masterL.toFixed(1)} dB`;
-      const btn = document.getElementById("btnMainOn"); btn.textContent = mainMute ? "MUTE" : "MAIN ON"; btn.classList.toggle("btn-blue", !mainMute); btn.classList.toggle("btn-red", mainMute);
+      const btn = document.getElementById("btnMainOn"); btn.textContent = mainMute ? "MUTE" : "MAIN ON"; btn.classList.toggle("btn-blue", !mainMute); btn.classList.toggle("btn-rose", mainMute);
     }
 
     function updateQuickTone() {
@@ -585,7 +645,15 @@
           limiter.connect(gL); limiter.connect(gR); gL.connect(merger, 0, 0); gR.connect(merger, 0, 1); merger.connect(analyser); analyser.connect(ctx.destination);
 
           mp3Src = ctx.createMediaElementSource(mp3El); mp3Src.connect(filters[0]);
+
+          const mp4El = document.getElementById("mp4Player");
+          if (mp4El && !mp4Src) {
+            mp4Src = ctx.createMediaElementSource(mp4El);
+            mp4Src.connect(filters[0]);
+          }
+
           micGain = ctx.createGain(); micDry = ctx.createGain();
+          micAnalyser = ctx.createAnalyser(); micAnalyser.fftSize = 256; micAnalyser.smoothingTimeConstant = 0.78;
           micLowF = ctx.createBiquadFilter(); micLowF.type = "lowshelf"; micLowF.frequency.value = 140;
           micMidF = ctx.createBiquadFilter(); micMidF.type = "peaking"; micMidF.frequency.value = 1400;
           micHighF = ctx.createBiquadFilter(); micHighF.type = "highshelf"; micHighF.frequency.value = 5500;
@@ -600,10 +668,13 @@
           echoDelay.connect(echoFb); echoFb.connect(echoDelay); echoDelay.connect(echoWet); echoWet.connect(filters[0]);
           revNode.connect(revWet); revWet.connect(filters[0]);
           micGain.connect(micLowF); micLowF.connect(micMidF); micMidF.connect(micHighF);
+          micHighF.connect(micAnalyser);
           micHighF.connect(micDry); micDry.connect(filters[0]); micHighF.connect(echoDelay); micHighF.connect(revNode); micHighF.connect(harmD1); micHighF.connect(harmD2);
         }
         if (ctx.state === "suspended") await ctx.resume();
-        ready = true; updateQuickTone(); updateVocalFx(); applyAudio();
+        ready = true;
+        document.getElementById("btnAudio").classList.add("btn-blue");
+        updateQuickTone(); updateVocalFx(); applyAudio();
       } catch (e) {}
     }
 
@@ -692,47 +763,79 @@
       if (!micOn) {
         try {
           const selectedIn = document.getElementById("scIn")?.value || "";
-          const audioConstraints = {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: false
-          };
-          if (selectedIn) {
-            audioConstraints.deviceId = { exact: selectedIn };
-          }
+          const audioConstraints = { echoCancellation: true, noiseSuppression: true, autoGainControl: false };
+          if (selectedIn) audioConstraints.deviceId = { exact: selectedIn };
           micStream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
           micSrc = ctx.createMediaStreamSource(micStream);
           micSrc.connect(micGain);
           micOn = true;
-          if (b) { b.textContent = "MIC LIVE"; b.classList.add("btn-red"); }
+          if (b) { b.textContent = "MIC LIVE"; b.classList.add("btn-rose"); }
           const activeLabel = micStream.getAudioTracks()[0]?.label || "Mikrofon Aktif";
-          if (statusEl) {
-            statusEl.textContent = `Status Mic: LIVE (${activeLabel})`;
-            statusEl.className = "text-[10px] mono text-emerald-300 bg-[#070a10] border border-emerald-700/60 rounded-lg px-2.5 py-1.5";
-          }
+          if (statusEl) { statusEl.textContent = `Status Mic: LIVE (${activeLabel})`; statusEl.className = "text-[10px] mono text-emerald-300 bg-[#0b101d] border border-emerald-700/60 rounded-lg px-2.5 py-1.5"; }
         } catch (err) {
           micOn = false;
-          if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-red"); }
-          if (statusEl) {
-            statusEl.textContent = `Gagal mengaktifkan mic: ${err?.name || err?.message || "Periksa izin & perangkat SOUNDCARD"}`;
-            statusEl.className = "text-[10px] mono text-rose-300 bg-[#070a10] border border-rose-700/60 rounded-lg px-2.5 py-1.5";
-          }
+          if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-rose"); }
+          if (statusEl) { statusEl.textContent = `Gagal mengaktifkan mic: ${err?.name || "Periksa izin"}`; statusEl.className = "text-[10px] mono text-rose-300 bg-[#0b101d] border border-rose-700/60 rounded-lg px-2.5 py-1.5"; }
         }
       } else {
         try { micSrc?.disconnect(); } catch (_) {}
         micStream?.getTracks().forEach((t) => t.stop());
-        micSrc = micStream = null;
-        micOn = false;
-        if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-red"); }
-        if (statusEl) {
-          statusEl.textContent = "Status Mic: OFF";
-          statusEl.className = "text-[10px] mono text-slate-300 bg-[#070a10] border border-slate-800 rounded-lg px-2.5 py-1.5";
-        }
+        micSrc = micStream = null; micOn = false;
+        if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-rose"); }
+        if (statusEl) { statusEl.textContent = "Status Mic: OFF"; statusEl.className = "text-[10px] mono text-slate-300 bg-[#0b101d] border border-slate-800 rounded-lg px-2.5 py-1.5"; }
       }
     }
 
-    async function loadMp3(e) { const f = e.target.files?.[0]; if (!f) return; if (!ready) await startAudio(); mp3El.src = URL.createObjectURL(f); document.getElementById("nowPlayingLbl").textContent = `Memutar: ${f.name}`; await mp3El.play(); document.getElementById("btnPauseMp3").textContent = "PAUSE"; }
-    async function toggleMp3() { if (!mp3El.src) return; if (!ready) await startAudio(); if (mp3El.paused) { await mp3El.play(); document.getElementById("btnPauseMp3").textContent = "PAUSE"; } else { mp3El.pause(); document.getElementById("btnPauseMp3").textContent = "PLAY"; } }
+    async function loadMp3(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      if (!ready) await startAudio();
+      const mp4El = document.getElementById("mp4Player");
+      if (mp4El && !mp4El.paused) mp4El.pause();
+      mp3El.src = URL.createObjectURL(f);
+      activeMediaMode = "mp3";
+      document.getElementById("mediaBadge").textContent = "MP3 LIVE";
+      document.getElementById("nowPlayingLbl").textContent = `MP3: ${f.name}`;
+      await mp3El.play();
+      document.getElementById("btnPauseMedia").textContent = "PAUSE";
+    }
+
+    async function loadMp4(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      if (!ready) await startAudio();
+      if (!mp3El.paused) mp3El.pause();
+      const mp4El = document.getElementById("mp4Player");
+      mp4El.src = URL.createObjectURL(f);
+      activeMediaMode = "mp4";
+      document.getElementById("mp4Empty")?.classList.add("hidden");
+      document.getElementById("mp4TitleLbl").textContent = f.name;
+      document.getElementById("mediaBadge").textContent = "MP4 LIVE";
+      document.getElementById("nowPlayingLbl").textContent = `MP4: ${f.name}`;
+      switchTab("mp4");
+      try { await mp4El.play(); } catch (_) {}
+      document.getElementById("btnPauseMedia").textContent = "PAUSE";
+    }
+
+    async function toggleMediaPlay() {
+      const mp4El = document.getElementById("mp4Player");
+      if (activeMediaMode === "mp4" && mp4El?.src) {
+        if (!ready) await startAudio();
+        if (mp4El.paused) { await mp4El.play(); document.getElementById("btnPauseMedia").textContent = "PAUSE"; }
+        else { mp4El.pause(); document.getElementById("btnPauseMedia").textContent = "PLAY"; }
+        return;
+      }
+      if (!mp3El.src) return;
+      if (!ready) await startAudio();
+      if (mp3El.paused) { await mp3El.play(); document.getElementById("btnPauseMedia").textContent = "PAUSE"; }
+      else { mp3El.pause(); document.getElementById("btnPauseMedia").textContent = "PLAY"; }
+    }
+
+    function toggleFullscreenMp4() {
+      const el = document.getElementById("mp4Player");
+      if (!el?.src) return;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
+    }
+
     async function toggleBeat() {
       if (!ready) await startAudio();
       const b1 = document.getElementById("btnBeat"), b2 = document.getElementById("btnDjBeat");
@@ -740,6 +843,7 @@
       beatOn = true; beatStep = 0; b1?.classList.add("btn-blue"); b2?.classList.add("btn-gold");
       beatTimer = setInterval(tickBeat, Math.round(60000 / bpm));
     }
+
     async function playSfx(type) {
       if (!ready) await startAudio(); const now = ctx.currentTime; const o = ctx.createOscillator(), g = ctx.createGain();
       if (type === "KICK" || type === "DROP") { o.frequency.setValueAtTime(type === "DROP" ? 185 : 145, now); o.frequency.exponentialRampToValueAtTime(38, now + (type === "DROP" ? 0.5 : 0.16)); g.gain.setValueAtTime(0.55, now); g.gain.exponentialRampToValueAtTime(0.001, now + (type === "DROP" ? 0.55 : 0.2)); }
@@ -751,9 +855,11 @@
       else { o.type = "triangle"; o.frequency.setValueAtTime(280, now); o.frequency.exponentialRampToValueAtTime(110, now + 0.1); g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12); }
       o.connect(g); g.connect(filters[0]); o.start(now); o.stop(now + 0.6);
     }
+
     function playYoutube() { const raw = (document.getElementById("ytInput").value || "").trim(); const m = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/); if (m) { const f = document.getElementById("ytFrame"); f.src = `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`; f.classList.remove("hidden"); document.getElementById("ytEmpty").classList.add("hidden"); } else if (raw) { window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}`, "_blank", "noopener,noreferrer"); } }
     function openYtTab() { const raw = (document.getElementById("ytInput").value || "").trim(); window.open(raw ? `https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}` : "https://m.youtube.com", "_blank", "noopener,noreferrer"); }
     async function captureTab() { if (!ready) await startAudio(); try { const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }); const tracks = stream.getAudioTracks(); if (!tracks.length) { stream.getTracks().forEach((t) => t.stop()); return; } ctx.createMediaStreamSource(new MediaStream(tracks)).connect(filters[0]); } catch (_) {} }
+
     async function scanSoundcard() {
       if (!navigator.mediaDevices?.enumerateDevices) return;
       try {
@@ -773,6 +879,7 @@
         if (prevOut) outS.value = prevOut;
       } catch (_) {}
     }
+
     function resetAll() { applyPreset("FLAT"); setMasterBoth(-12.0); resetDj(); overThresh = -4.0; document.getElementById("overSlider").value = -4; document.getElementById("overThreshLbl").textContent = "-4.0 dB"; }
 
     function drawRta() {
@@ -784,8 +891,8 @@
         const dbEl = document.getElementById("stabilDb"), titleEl = document.getElementById("stabilTitle"), orbEl = document.getElementById("ledStabilOrb");
         if (stabilOn) {
           const limitLin = Math.pow(10, overThresh / 20);
-          if (peak > limitLin * 0.9) { autoDuck = Math.max(0.55, autoDuck - 0.08); if (titleEl) { titleEl.textContent = "AUTO LIMIT!"; titleEl.className = "text-[11px] font-black text-yellow-400 uppercase"; } if (orbEl) orbEl.style.filter = "hue-rotate(155deg) brightness(1.2)"; }
-          else { autoDuck = Math.min(1.0, autoDuck + 0.015); if (titleEl) { titleEl.textContent = "STABIL!"; titleEl.className = "text-[11px] font-black text-blue-400 uppercase"; } if (orbEl) orbEl.style.filter = "none"; }
+          if (peak > limitLin * 0.9) { autoDuck = Math.max(0.55, autoDuck - 0.08); if (titleEl) { titleEl.textContent = "AUTO LIMIT!"; titleEl.className = "text-[11px] font-black text-yellow-400 uppercase"; } if (orbEl) orbEl.style.filter = "hue-rotate(155deg) brightness(1.15)"; }
+          else { autoDuck = Math.min(1.0, autoDuck + 0.015); if (titleEl) { titleEl.textContent = "STABIL!"; titleEl.className = "text-[11px] font-black text-blue-300 uppercase"; } if (orbEl) orbEl.style.filter = "none"; }
           const panL = xfade > 0 ? Math.max(0.25, 1 - xfade * 0.075) : 1, panR = xfade < 0 ? Math.max(0.25, 1 + xfade * 0.075) : 1;
           if (gL && gR) { gL.gain.setTargetAtTime((mainMute ? 0 : Math.pow(10, masterL / 20)) * autoDuck * panL, ctx.currentTime, 0.02); gR.gain.setTargetAtTime((mainMute ? 0 : Math.pow(10, masterR / 20)) * autoDuck * panR, ctx.currentTime, 0.02); }
         }
@@ -797,7 +904,38 @@
         const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
         const bins = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(bins);
         const n = 30, bw = c.width / n;
-        for (let i = 0; i < n; i++) { const m = (bins[Math.floor((i / n) * bins.length * 0.8)] || 0) / 255; const h = m * c.height * 0.92; g.fillStyle = m > 0.78 ? "#f43f5e" : m > 0.48 ? "#eab308" : "#3b82f6"; g.fillRect(i * bw + 1, c.height - h, Math.max(2, bw - 2), h); }
+        for (let i = 0; i < n; i++) { const m = (bins[Math.floor((i / n) * bins.length * 0.8)] || 0) / 255; const h = m * c.height * 0.92; g.fillStyle = m > 0.78 ? "#fb7185" : m > 0.48 ? "#facc15" : "#3b82f6"; g.fillRect(i * bw + 1, c.height - h, Math.max(2, bw - 2), h); }
+      }
+
+      const mc = document.getElementById("micRtaCanvas");
+      const mPeakEl = document.getElementById("micPeakLbl");
+      if (mc && !document.getElementById("view-mic").classList.contains("hidden")) {
+        const mr = mc.getBoundingClientRect();
+        if (mc.width !== Math.floor(mr.width) || mc.height !== Math.floor(mr.height)) {
+          mc.width = Math.max(100, Math.floor(mr.width));
+          mc.height = Math.max(36, Math.floor(mr.height));
+        }
+        const mg = mc.getContext("2d");
+        mg.clearRect(0, 0, mc.width, mc.height);
+        const bars = 24, bw = mc.width / bars;
+        if (micOn && micAnalyser && ready) {
+          const mbins = new Uint8Array(micAnalyser.frequencyBinCount);
+          micAnalyser.getByteFrequencyData(mbins);
+          let maxVal = 0;
+          for (let i = 0; i < bars; i++) {
+            const v = (mbins[Math.floor((i / bars) * mbins.length * 0.75)] || 0) / 255;
+            if (v > maxVal) maxVal = v;
+            const h = v * mc.height * 0.92;
+            mg.fillStyle = v > 0.75 ? "#fb7185" : v > 0.42 ? "#facc15" : "#34d399";
+            mg.fillRect(i * bw + 1, mc.height - h, Math.max(2, bw - 2), h);
+          }
+          if (mPeakEl) {
+            const db = maxVal > 0.01 ? (20 * Math.log10(maxVal)).toFixed(1) + " dB" : "SILENT";
+            mPeakEl.textContent = `LIVE • ${db}`;
+          }
+        } else if (mPeakEl) {
+          mPeakEl.textContent = "STANDBY";
+        }
       }
       requestAnimationFrame(drawRta);
     }
