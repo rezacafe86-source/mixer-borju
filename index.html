@@ -311,6 +311,10 @@
         </div>
       </div>
 
+      <div id="micStatusLbl" class="text-[10px] mono text-slate-300 bg-[#070a10] border border-slate-800 rounded-lg px-2.5 py-1.5">
+        Status Mic: Siap (pilih H500 / Soundcard di tab SOUNDCARD lalu tekan MIC OFF)
+      </div>
+
       <div class="bj-inset p-3 flex flex-col gap-2.5 border border-yellow-500/30">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-black text-yellow-400 uppercase tracking-wide">PAD EFEK VOKAL &amp; HARMONY</span>
@@ -385,7 +389,6 @@
         </div>
       </div>
 
-      <!-- BPM & Crossfader -->
       <div class="bj-inset p-3 flex flex-col gap-2.5">
         <div class="flex items-center justify-between text-[11px] mono">
           <span class="text-yellow-300 font-bold">TEMPO BEAT</span>
@@ -401,7 +404,6 @@
         <input id="xfadeSlider" type="range" min="-10" max="10" value="0" class="bj-slider" oninput="updateCrossfader(this.value)" />
       </div>
 
-      <!-- Sound Pads -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button type="button" onclick="playSfx('KICK')" class="btn-bj btn-gold py-4 text-xs">KICK BASS</button>
         <button type="button" onclick="playSfx('SNARE')" class="btn-bj py-4 text-xs">SNARE</button>
@@ -413,7 +415,6 @@
         <button type="button" onclick="playSfx('HORN')" class="btn-bj btn-gold py-4 text-xs">AIR HORN</button>
       </div>
 
-      <!-- Filter Sweep -->
       <div class="bj-inset p-3 flex flex-col gap-1.5">
         <div class="flex justify-between text-[11px] mono">
           <span class="text-blue-300 font-bold">DJ FILTER SWEEP</span>
@@ -426,13 +427,13 @@
     <!-- TAB 5: SOUNDCARD -->
     <section id="view-sc" class="hidden bj-card p-3 flex flex-col gap-2.5">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-black text-yellow-300 uppercase">SOUNDCARD (USB / F999)</span>
+        <span class="text-xs font-black text-yellow-300 uppercase">SOUNDCARD (USB / H500 / F999)</span>
         <button type="button" onclick="scanSoundcard()" class="btn-bj btn-blue px-3 py-1 text-[10px]">↻ SCAN</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] mono">
         <div class="bj-inset p-2.5 space-y-1">
           <label class="text-yellow-300 font-bold">INPUT (MIC / SOUNDCARD)</label>
-          <select id="scIn" class="w-full bg-[#070a10] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
+          <select id="scIn" onchange="if(micOn){ toggleMic().then(()=>toggleMic()); }" class="w-full bg-[#070a10] border border-slate-700 rounded px-2 py-1.5 text-white outline-none">
             <option value="">Default Microphone</option>
           </select>
         </div>
@@ -683,12 +684,53 @@
     }
 
     function toggleAsli() { asliOn = !asliOn; const b = document.getElementById("btnAsli"); if (b) { b.textContent = `ASLI: ${asliOn ? "ON" : "OFF"}`; b.classList.toggle("btn-blue", asliOn); } updateVocalFx(); }
+
     async function toggleMic() {
-      if (!ready) await startAudio(); const b = document.getElementById("btnMic");
+      if (!ready) await startAudio();
+      const b = document.getElementById("btnMic");
+      const statusEl = document.getElementById("micStatusLbl");
       if (!micOn) {
-        try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); micSrc = ctx.createMediaStreamSource(micStream); micSrc.connect(micGain); micOn = true; if (b) { b.textContent = "MIC LIVE"; b.classList.add("btn-red"); } } catch (_) {}
-      } else { try { micSrc?.disconnect(); } catch (_) {} micStream?.getTracks().forEach((t) => t.stop()); micSrc = micStream = null; micOn = false; if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-red"); } }
+        try {
+          const selectedIn = document.getElementById("scIn")?.value || "";
+          const audioConstraints = {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: false
+          };
+          if (selectedIn) {
+            audioConstraints.deviceId = { exact: selectedIn };
+          }
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
+          micSrc = ctx.createMediaStreamSource(micStream);
+          micSrc.connect(micGain);
+          micOn = true;
+          if (b) { b.textContent = "MIC LIVE"; b.classList.add("btn-red"); }
+          const activeLabel = micStream.getAudioTracks()[0]?.label || "Mikrofon Aktif";
+          if (statusEl) {
+            statusEl.textContent = `Status Mic: LIVE (${activeLabel})`;
+            statusEl.className = "text-[10px] mono text-emerald-300 bg-[#070a10] border border-emerald-700/60 rounded-lg px-2.5 py-1.5";
+          }
+        } catch (err) {
+          micOn = false;
+          if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-red"); }
+          if (statusEl) {
+            statusEl.textContent = `Gagal mengaktifkan mic: ${err?.name || err?.message || "Periksa izin & perangkat SOUNDCARD"}`;
+            statusEl.className = "text-[10px] mono text-rose-300 bg-[#070a10] border border-rose-700/60 rounded-lg px-2.5 py-1.5";
+          }
+        }
+      } else {
+        try { micSrc?.disconnect(); } catch (_) {}
+        micStream?.getTracks().forEach((t) => t.stop());
+        micSrc = micStream = null;
+        micOn = false;
+        if (b) { b.textContent = "MIC OFF"; b.classList.remove("btn-red"); }
+        if (statusEl) {
+          statusEl.textContent = "Status Mic: OFF";
+          statusEl.className = "text-[10px] mono text-slate-300 bg-[#070a10] border border-slate-800 rounded-lg px-2.5 py-1.5";
+        }
+      }
     }
+
     async function loadMp3(e) { const f = e.target.files?.[0]; if (!f) return; if (!ready) await startAudio(); mp3El.src = URL.createObjectURL(f); document.getElementById("nowPlayingLbl").textContent = `Memutar: ${f.name}`; await mp3El.play(); document.getElementById("btnPauseMp3").textContent = "PAUSE"; }
     async function toggleMp3() { if (!mp3El.src) return; if (!ready) await startAudio(); if (mp3El.paused) { await mp3El.play(); document.getElementById("btnPauseMp3").textContent = "PAUSE"; } else { mp3El.pause(); document.getElementById("btnPauseMp3").textContent = "PLAY"; } }
     async function toggleBeat() {
@@ -712,7 +754,25 @@
     function playYoutube() { const raw = (document.getElementById("ytInput").value || "").trim(); const m = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/); if (m) { const f = document.getElementById("ytFrame"); f.src = `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`; f.classList.remove("hidden"); document.getElementById("ytEmpty").classList.add("hidden"); } else if (raw) { window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}`, "_blank", "noopener,noreferrer"); } }
     function openYtTab() { const raw = (document.getElementById("ytInput").value || "").trim(); window.open(raw ? `https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}` : "https://m.youtube.com", "_blank", "noopener,noreferrer"); }
     async function captureTab() { if (!ready) await startAudio(); try { const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }); const tracks = stream.getAudioTracks(); if (!tracks.length) { stream.getTracks().forEach((t) => t.stop()); return; } ctx.createMediaStreamSource(new MediaStream(tracks)).connect(filters[0]); } catch (_) {} }
-    async function scanSoundcard() { if (!navigator.mediaDevices?.enumerateDevices) return; try { const devs = await navigator.mediaDevices.enumerateDevices(); const inS = document.getElementById("scIn"), outS = document.getElementById("scOut"); inS.innerHTML = `<option value="">Default Microphone</option>`; outS.innerHTML = `<option value="">Default Output</option>`; devs.forEach((d, i) => { const opt = document.createElement("option"); opt.value = d.deviceId; opt.textContent = d.label || `${d.kind} ${i + 1}`; if (d.kind === "audioinput") inS.appendChild(opt); if (d.kind === "audiooutput") outS.appendChild(opt); }); } catch (_) {} }
+    async function scanSoundcard() {
+      if (!navigator.mediaDevices?.enumerateDevices) return;
+      try {
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        const inS = document.getElementById("scIn"), outS = document.getElementById("scOut");
+        const prevIn = inS.value, prevOut = outS.value;
+        inS.innerHTML = `<option value="">Default Microphone</option>`;
+        outS.innerHTML = `<option value="">Default Output</option>`;
+        devs.forEach((d, i) => {
+          const opt = document.createElement("option");
+          opt.value = d.deviceId;
+          opt.textContent = d.label || `${d.kind} ${i + 1}`;
+          if (d.kind === "audioinput") inS.appendChild(opt);
+          if (d.kind === "audiooutput") outS.appendChild(opt);
+        });
+        if (prevIn) inS.value = prevIn;
+        if (prevOut) outS.value = prevOut;
+      } catch (_) {}
+    }
     function resetAll() { applyPreset("FLAT"); setMasterBoth(-12.0); resetDj(); overThresh = -4.0; document.getElementById("overSlider").value = -4; document.getElementById("overThreshLbl").textContent = "-4.0 dB"; }
 
     function drawRta() {
@@ -746,4 +806,3 @@
   </script>
 </body>
 </html>
-
