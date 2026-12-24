@@ -23,7 +23,6 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Royal Obsidian & Gold Card */
     .bj-card {
       background: linear-gradient(180deg, #1b2232 0%, #111622 100%);
       border: 1px solid rgba(234,179,8,0.28);
@@ -36,7 +35,6 @@
       border-radius: 10px;
     }
 
-    /* Buttons: Sapphire / Royal Gold / Crimson */
     .btn-bj {
       background: linear-gradient(180deg, #2d3a54 0%, #1e273a 100%);
       border: 1px solid #415173;
@@ -66,7 +64,6 @@
       color: #fff;
     }
 
-    /* Gold Sliders */
     input[type="range"].bj-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -89,7 +86,6 @@
       cursor: pointer;
     }
 
-    /* Vertical gold fader for 30-CH strips */
     input[type="range"].bj-vfader {
       -webkit-appearance: slider-vertical;
       appearance: slider-vertical;
@@ -100,7 +96,6 @@
       cursor: pointer;
     }
 
-    /* LED Stabil Indicator */
     .led-blue-orb {
       width: 30px;
       height: 30px;
@@ -244,7 +239,6 @@
         <button id="btnMainOn" type="button" onclick="toggleMainMute()" class="btn-bj btn-blue px-3 py-1 text-[10px]">MAIN ON</button>
       </div>
 
-      <!-- Mode Bass (Custom Setel Sendiri) -->
       <div class="bj-inset p-2 flex flex-col gap-1.5 border border-yellow-500/30">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-black text-yellow-400 uppercase tracking-wide">MODE BASS (SETEL SENDIRI)</span>
@@ -281,7 +275,7 @@
       </div>
     </section>
 
-    <!-- TAB 1: 30 CH (L/R+FREQ) + SPECTRUM RTA -->
+    <!-- TAB 1: 30 CH -->
     <section id="view-30ch" class="bj-card p-3 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2 text-[10px] mono">
         <span class="text-yellow-300 font-bold shrink-0">SPECTRUM RTA (30-BAND LIVE)</span>
@@ -329,4 +323,5 @@
           <button type="button" data-vpad="DUET_CHOIR" onclick="selectVocalPad('DUET_CHOIR')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">DUET CHOIR<br><span class="text-[8px] font-normal text-amber-200">PADUAN SUARA</span></button>
           <button type="button" data-vpad="OCTAVE_BASS" onclick="selectVocalPad('OCTAVE_BASS')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">OCTAVE LOW<br><span class="text-[8px] font-normal text-amber-200">SUARA NGEBASS</span></button>
           <button type="button" data-vpad="KARAOKE_HALL" onclick="selectVocalPad('KARAOKE_HALL')" class="btn-bj btn-gold py-2.5 px-2 text-[10px] leading-tight">KARAOKE<br><span class="text-[8px] font-normal">HALL EMPUK</span></button>
-          <button type="button" data-vpad="CONCERT_STAGE" onclick="selectVocalPad('CONCERT_STAGE')" class="btn-bj py-2.5 px-2 text-[10px] leading-tigh
+          <button type="button" data-vpad="CONCERT_STAGE" onclick="selectVocalPad('CONCERT_STAGE')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">CONCERT<br><span class="text-[8px] font-normal text-amber-200">PANGGUNG LIVE</span></button>
+          <button type="button" data-vpad="DANGDUT_ECHO" onclick="selectVocalPad('DANGDUT_ECHO')" class="btn-bj py-2.5 px-2 text-[10px] leading-tight">DANGDUT<br><span
