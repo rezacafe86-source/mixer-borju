@@ -14,8 +14,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100vh;
-      overflow: hidden;
+      min-height: 100vh;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background:
         radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 36%),
@@ -34,10 +33,9 @@
       animation: marqueeScroll 18s linear infinite;
     }
 
-    /* 3D Console Deck */
     .mixer-3d-stage { perspective: 1400px; }
     .mixer-3d-deck {
-      transform: rotateX(4deg);
+      transform: rotateX(3deg);
       transform-style: preserve-3d;
       transition: transform 0.3s ease;
       background: linear-gradient(180deg, #272d38 0%, #1b2029 50%, #12151c 100%);
@@ -105,7 +103,7 @@
     .ch-scroll::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 999px; }
   </style>
 </head>
-<body class="flex flex-col h-screen w-screen overflow-hidden p-2 gap-2">
+<body class="flex flex-col min-h-screen w-full p-2 gap-2">
 
   <!-- HEADER ATAS -->
   <header class="shrink-0 bg-zinc-900/90 border border-cyan-400/35 shadow-lg shadow-purple-500/10 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -142,13 +140,13 @@
   <!-- TOAST -->
   <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black shadow-2xl"></div>
 
-  <!-- MAIN CONTENT AREA (PAS 1 LAYAR PENUH) -->
-  <main class="flex-1 min-h-0 flex flex-col overflow-hidden">
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 flex flex-col">
 
     <!-- VIEW 1: MONITOR LIVE KARAOKE -->
-    <section id="view-monitor" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2 overflow-hidden">
+    <section id="view-monitor" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2">
       <!-- KIRI: PEMUTAR MEDIA + SPECTRUM -->
-      <div class="lg:col-span-8 flex flex-col gap-2 min-h-0 bg-slate-900/85 border border-slate-800 rounded-xl p-2.5">
+      <div class="lg:col-span-8 flex flex-col gap-2 bg-slate-900/85 border border-slate-800 rounded-xl p-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div class="flex gap-1">
             <button type="button" data-media="yt" class="media-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950">▶ YouTube</button>
@@ -159,30 +157,30 @@
         </div>
 
         <!-- PANEL YOUTUBE -->
-        <div id="panel-yt" class="flex-1 min-h-0 flex flex-col gap-2">
+        <div id="panel-yt" class="flex-1 flex flex-col gap-2 min-h-[260px]">
           <div class="flex gap-1.5 shrink-0">
             <input id="ytInput" type="text" placeholder="Ketik judul lagu karaoke atau tempel link YouTube..." class="flex-1 px-3 py-1.5 rounded-lg bg-black/60 border border-amber-500/30 text-xs text-white focus:outline-none focus:border-amber-400" />
             <button id="btnYtGo" type="button" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold shrink-0">Putar / Cari</button>
           </div>
-          <div class="flex-1 min-h-0 bg-black rounded-xl border border-slate-800 relative flex items-center justify-center overflow-hidden">
+          <div class="flex-1 min-h-[220px] bg-black rounded-xl border border-slate-800 relative flex items-center justify-center overflow-hidden">
             <div id="ytPlaceholder" class="text-center text-xs text-slate-400 p-4">
               Tempel link YouTube atau ketik judul lagu lalu tekan <b>Putar / Cari</b>.<br/>
               Atau gunakan tombol <b>📺 TAB YT</b> di kanan atas untuk menangkap audio tab YouTube.
             </div>
-            <iframe id="ytFrame" class="hidden w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+            <iframe id="ytFrame" class="hidden w-full h-full min-h-[240px] border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
           </div>
         </div>
 
         <!-- PANEL MP4 -->
-        <div id="panel-mp4" class="hidden flex-1 min-h-0 flex flex-col gap-2">
+        <div id="panel-mp4" class="hidden flex-1 flex flex-col gap-2 min-h-[260px]">
           <input id="mp4File" type="file" accept="video/*" class="shrink-0 text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-bold" />
-          <div class="flex-1 min-h-0 bg-black rounded-xl overflow-hidden flex items-center justify-center">
-            <video id="mp4Player" controls playsinline class="w-full h-full max-h-full bg-black"></video>
+          <div class="flex-1 min-h-[220px] bg-black rounded-xl overflow-hidden flex items-center justify-center">
+            <video id="mp4Player" controls playsinline class="w-full h-full max-h-[360px] bg-black"></video>
           </div>
         </div>
 
         <!-- PANEL MP3 -->
-        <div id="panel-mp3" class="hidden flex-1 min-h-0 flex flex-col justify-center gap-3 p-4 bg-black/50 rounded-xl border border-slate-800">
+        <div id="panel-mp3" class="hidden flex-1 flex flex-col justify-center gap-3 p-4 bg-black/50 rounded-xl border border-slate-800 min-h-[260px]">
           <div id="mp3Title" class="text-sm font-bold text-amber-300 truncate text-center">Belum ada file MP3 dipilih</div>
           <input id="mp3File" type="file" accept="audio/*" class="mx-auto text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-bold" />
           <audio id="mp3Player" controls class="w-full"></audio>
@@ -199,7 +197,7 @@
       </div>
 
       <!-- KANAN: ANTRIAN LAGU TIKTOK -->
-      <div class="lg:col-span-4 flex flex-col gap-2 min-h-0 bg-slate-900/85 border border-slate-800 rounded-xl p-2.5">
+      <div class="lg:col-span-4 flex flex-col gap-2 bg-slate-900/85 border border-slate-800 rounded-xl p-2.5 min-h-[260px]">
         <div class="flex items-center justify-between shrink-0 gap-1">
           <h2 class="text-xs font-black text-amber-300">📋 REQUEST LAGU TIKTOK</h2>
           <div class="flex items-center gap-1">
@@ -216,12 +214,12 @@
           </div>
         </div>
 
-        <div id="queueList" class="flex-1 min-h-0 overflow-y-auto ch-scroll space-y-1.5 pr-1"></div>
+        <div id="queueList" class="flex-1 max-h-[340px] overflow-y-auto ch-scroll space-y-1.5 pr-1"></div>
       </div>
     </section>
 
     <!-- VIEW 2: MIXER DIGITAL 30-CH 3D -->
-    <section id="view-mixer" class="hidden flex-1 min-h-0 flex flex-col gap-1.5 overflow-hidden">
+    <section id="view-mixer" class="hidden flex-1 flex flex-col gap-1.5">
       <!-- Bar Kontrol Atas Mixer -->
       <div class="shrink-0 bg-slate-900/90 border border-slate-800 rounded-xl p-2 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 items-center">
         <button id="btnToggleMixer" type="button" class="h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-[11px]">⚡ MIXER: ON</button>
@@ -284,7 +282,6 @@
 
       <!-- Panel Khusus: Setelan Vocal Mic, Master Volume Mic, Dual Spectrum & Kurva EQ -->
       <div class="shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-1.5">
-        <!-- Master Volume Mic & Vocal FX -->
         <div class="lg:col-span-4 bg-slate-900/90 border border-cyan-500/35 rounded-xl p-2 flex flex-col justify-center gap-1.5">
           <div class="flex items-center justify-between gap-1">
             <span class="text-[10px] font-black text-cyan-300">🎤 VOCAL MIC &amp; 🛡 PENSTABIL</span>
@@ -305,7 +302,6 @@
           </div>
         </div>
 
-        <!-- Dual Spectrum (Mixer/Musik + Vocal Mic) -->
         <div class="lg:col-span-4 bg-slate-900/90 border border-amber-500/30 rounded-xl p-2 grid grid-cols-2 gap-1.5">
           <div>
             <div class="text-[9px] font-bold text-amber-300 mb-0.5">SPECTRUM MIXER</div>
@@ -317,7 +313,6 @@
           </div>
         </div>
 
-        <!-- Kurva EQ Real-time -->
         <div class="lg:col-span-4 bg-slate-900/90 border border-emerald-500/30 rounded-xl p-2">
           <div class="flex justify-between text-[9px] font-bold mb-0.5">
             <span class="text-emerald-300">KURVA EQ MASTER</span>
@@ -328,9 +323,9 @@
       </div>
 
       <!-- 3D Channel Deck -->
-      <div class="flex-1 min-h-0 relative mixer-3d-stage flex flex-col">
-        <div id="mixer3dDeck" class="mixer-3d-deck flex-1 min-h-0 rounded-2xl p-2 flex flex-col gap-1.5 relative">
-          <div id="channelRack" class="flex-1 min-h-0 flex gap-1.5 overflow-x-auto ch-scroll pb-1 items-stretch"></div>
+      <div class="flex-1 relative mixer-3d-stage flex flex-col">
+        <div id="mixer3dDeck" class="mixer-3d-deck flex-1 rounded-2xl p-2 flex flex-col gap-1.5 relative">
+          <div id="channelRack" class="flex-1 flex gap-1.5 overflow-x-auto ch-scroll pb-1 items-stretch min-h-[200px]"></div>
 
           <!-- Inspector Channel Aktif -->
           <div class="shrink-0 bg-slate-950/90 border border-amber-500/30 rounded-xl px-2.5 py-1.5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 items-center">
@@ -352,4 +347,716 @@
             </div>
             <div class="flex flex-col">
               <div class="flex justify-between text-[9px] font-bold"><span>LOW</span><span id="inspLowVal" class="text-amber-300">0 dB</span></div>
-              <input id="inspLow" type="range" min=
+              <input id="inspLow" type="range" min="-12" max="12" value="0" class="h-fader" />
+            </div>
+            <div class="flex flex-col">
+              <div class="flex justify-between text-[9px] font-bold"><span>PAN</span><span id="inspPanVal" class="text-cyan-300">C</span></div>
+              <input id="inspPan" type="range" min="-100" max="100" value="0" class="h-fader" />
+            </div>
+            <div class="flex gap-1 justify-end">
+              <button id="inspMute" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-rose-600 text-[10px] font-bold">MUTE</button>
+              <button id="inspSolo" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-amber-500 text-[10px] font-bold">SOLO</button>
+            </div>
+          </div>
+
+          <div id="mixerOffOverlay" class="hidden absolute inset-0 rounded-2xl mixer-off-overlay flex flex-col items-center justify-center z-20 gap-1">
+            <div class="text-base font-black text-rose-400">MIXER NONAKTIF</div>
+            <p class="text-xs text-slate-300">Tekan tombol <b>⚡ MIXER: ON</b> di atas untuk mengaktifkan kembali.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: KAMERA LIVE -->
+    <section id="view-camera" class="hidden flex-1 flex flex-col gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 min-h-[320px]">
+      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-black text-amber-300">📷 KAMERA LIVE MONITOR</h2>
+          <button id="btnStartCam" type="button" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">▶ Aktifkan Kamera</button>
+          <button id="btnStopCam" type="button" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold">■ Matikan</button>
+        </div>
+        <div class="flex flex-wrap gap-1">
+          <button type="button" data-filter="none" class="cam-filter px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-bold">Normal</button>
+          <button type="button" data-filter="contrast(1.15) saturate(1.25)" class="cam-filter px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-[10px] font-bold">Cerah</button>
+          <button type="button" data-filter="grayscale(1)" class="cam-filter px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-[10px] font-bold">B&amp;W</button>
+          <button type="button" data-filter="sepia(0.55) contrast(1.1)" class="cam-filter px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-[10px] font-bold">Vintage</button>
+        </div>
+      </div>
+      <div class="flex-1 min-h-[260px] bg-black rounded-xl border border-slate-800 relative flex items-center justify-center overflow-hidden">
+        <div id="camPlaceholder" class="text-xs text-slate-400 text-center p-4">
+          Tekan <b>▶ Aktifkan Kamera</b> untuk menampilkan kamera langsung di monitor.
+        </div>
+        <video id="camVideo" autoplay playsinline muted class="hidden w-full h-full max-h-[420px] object-cover"></video>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TUTORIAL LIVE TIKTOK -->
+    <section id="view-tutorial" class="hidden flex-1 flex flex-col gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2 shrink-0">
+        <h2 class="text-sm font-black text-cyan-300">📖 Tutorial Live TikTok, Mixer &amp; Suara Google</h2>
+        <button id="btnTestTts" type="button" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black">🔊 Tes Suara Google</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs text-slate-200">
+        <div class="bg-black/50 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <div class="font-black text-amber-300">1. Live TikTok Lewat Monitor</div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-300">
+            <li>Buka <b>TikTok LIVE Studio</b> (laptop) atau klik <b>📡 LIVE TIKTOK</b> di kanan atas.</li>
+            <li>Pilih <b>Add Source → Window Capture</b> dan arahkan ke jendela <b>REZA CAFE77</b> ini.</li>
+            <li>Layar karaoke, kamera, antrian, &amp; komentar TikTok tampil rapi di satu monitor.</li>
+          </ul>
+        </div>
+        <div class="bg-black/50 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <div class="font-black text-emerald-300">2. Sambungkan Suara Google (TTS)</div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-300">
+            <li>Setiap request lagu di panel <b>Antrian TikTok</b> otomatis dibacakan oleh <b>Suara Google</b>.</li>
+            <li>Pastikan volume speaker laptop / output browser tidak di-mute.</li>
+            <li>Tekan tombol <b>🔊 Tes Suara Google</b> di atas untuk memastikan suaranya keluar.</li>
+          </ul>
+        </div>
+        <div class="bg-black/50 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <div class="font-black text-cyan-300">3. Koneksi Mixer 30-CH &amp; TAB YT</div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-300">
+            <li>Di tab <b>🎛 Mixer 30-CH 3D</b>, tekan <b>🎧 MIC / SC</b> untuk menghubungkan mic/soundcard.</li>
+            <li>Untuk <b>📺 TAB YT</b>, pastikan <i>youtube.com</i> di-unmute (<i>Always allow sound</i>) dan centang <b>Share tab audio</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: LAYAR LIVE TIKTOK LANGSUNG -->
+    <section id="view-live" class="hidden flex-1 flex flex-col gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 min-h-[320px]">
+      <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="text-xs font-black text-rose-400 shrink-0">📡 LIVE TIKTOK</span>
+          <input id="ttUserInput" type="text" placeholder="Ketik @username TikTok kamu..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-black/60 border border-rose-500/40 text-xs text-white focus:outline-none focus:border-rose-400" />
+          <button id="btnLoadTikTokLive" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold shrink-0">Muat di Layar</button>
+          <button id="btnPopoutTikTokLive" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black shrink-0">Buka Tab Live</button>
+        </div>
+      </div>
+      <div class="flex-1 min-h-[260px] bg-black rounded-xl border border-slate-800 relative flex items-center justify-center overflow-hidden">
+        <div id="ttPlaceholder" class="text-center text-xs text-slate-300 p-4 space-y-2 max-w-md">
+          <div class="text-amber-300 font-black">Layar Pantau Live TikTok (Tanpa LIVE Studio)</div>
+          <p class="text-slate-400">Masukkan <b>@username</b> TikTok kamu lalu tekan <b>Muat di Layar</b> atau <b>Buka Tab Live</b> untuk memantau siaran &amp; komentar langsung.</p>
+          <p class="text-[11px] text-rose-300/90">Catatan: Jika browser memblokir tampilan langsung di dalam kotak ini, tekan <b>Buka Tab Live</b> agar langsung terbuka di jendela sebelah.</p>
+        </div>
+        <iframe id="ttLiveFrame" class="hidden w-full h-full min-h-[280px] border-0 bg-white"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGASI BAWAH -->
+  <nav class="shrink-0 bg-zinc-900/95 border border-purple-400/30 rounded-xl p-1.5 flex items-center gap-1.5 shadow-lg">
+    <button type="button" data-view="monitor" class="nav-btn flex-1 py-2 rounded-lg text-[11px] sm:text-xs font-black bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500 text-white shadow transition">
+      📺 Monitor Live
+    </button>
+    <button type="button" data-view="live" class="nav-btn flex-1 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-zinc-800 text-slate-200 hover:bg-zinc-700 transition">
+      📡 Live TikTok
+    </button>
+    <button type="button" data-view="camera" class="nav-btn flex-1 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-zinc-800 text-slate-200 hover:bg-zinc-700 transition">
+      📷 Kamera
+    </button>
+    <button type="button" data-view="mixer" class="nav-btn flex-1 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-zinc-800 text-slate-200 hover:bg-zinc-700 transition">
+      🎛 Mixer 30-CH 3D
+    </button>
+    <button type="button" data-view="tutorial" class="nav-btn flex-1 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-zinc-800 text-slate-200 hover:bg-zinc-700 transition">
+      📖 Tutorial Live
+    </button>
+  </nav>
+
+  <!-- MODAL PANDUAN -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-xl w-full p-4 space-y-3 text-xs text-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h3 class="font-bold text-cyan-300">📖 Panduan Cepat Live TikTok &amp; Mixer</h3>
+        <button id="btnCloseGuide" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-600 font-bold">✕</button>
+      </div>
+      <ul class="list-disc pl-4 space-y-1.5 leading-relaxed text-slate-300">
+        <li><b>Monitor Live TikTok:</b> Klik tombol <b>📡 LIVE TIKTOK</b> untuk membuka siaran/komentar di tab kedua, atau gunakan <b>Window Capture</b> di TikTok LIVE Studio.</li>
+        <li><b>Audio TAB YT:</b> Pastikan <i>youtube.com</i> di Chrome tidak di-mute (<i>Always allow sound</i>) dan centang <b>Share tab audio</b> saat memilih tab.</li>
+        <li><b>Mixer 30-CH &amp; Mic:</b> Klik <b>🎧 MIC / SC</b> di tab Mixer untuk menghubungkan mikrofon atau soundcard.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__rcToast);
+      window.__rcToast = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // Navigasi Utama
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.view;
+        ['monitor', 'live', 'camera', 'mixer', 'tutorial'].forEach(id => {
+          document.getElementById('view-' + id).classList.toggle('hidden', id !== target);
+        });
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.className = b === btn
+            ? 'nav-btn flex-1 py-2 rounded-lg text-[11px] sm:text-xs font-black bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500 text-white shadow transition'
+            : 'nav-btn flex-1 py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-zinc-800 text-slate-200 hover:bg-zinc-700 transition';
+        });
+        resizeSpec();
+      });
+    });
+
+    // Layar Live TikTok
+    document.getElementById('btnLoadTikTokLive').addEventListener('click', () => {
+      const u = document.getElementById('ttUserInput').value.trim().replace(/^@/, '');
+      if (!u) return showToast('Masukkan @username TikTok dulu.');
+      const frame = document.getElementById('ttLiveFrame');
+      frame.src = `https://www.tiktok.com/@${encodeURIComponent(u)}/live`;
+      frame.classList.remove('hidden');
+      document.getElementById('ttPlaceholder').classList.add('hidden');
+      showToast(`Memuat Live TikTok @${u}...`);
+    });
+    document.getElementById('btnPopoutTikTokLive').addEventListener('click', () => {
+      const u = document.getElementById('ttUserInput').value.trim().replace(/^@/, '');
+      const url = u ? `https://www.tiktok.com/@${encodeURIComponent(u)}/live` : 'https://www.tiktok.com/live';
+      window.open(url, '_blank');
+    });
+
+    // Kamera Live & Filter
+    let camStream = null;
+    const camVideo = document.getElementById('camVideo');
+    const camPlaceholder = document.getElementById('camPlaceholder');
+    let micOn = true;
+
+    document.getElementById('btnStartCam').addEventListener('click', async () => {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        camVideo.srcObject = camStream;
+        camVideo.classList.remove('hidden');
+        camPlaceholder.classList.add('hidden');
+        showToast('Kamera Live aktif!');
+      } catch (e) {
+        showToast('Izin kamera ditolak atau tidak tersedia.');
+      }
+    });
+
+    document.getElementById('btnStopCam').addEventListener('click', () => {
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+      camVideo.srcObject = null;
+      camVideo.classList.add('hidden');
+      camPlaceholder.classList.remove('hidden');
+      showToast('Kamera dimatikan.');
+    });
+
+    document.querySelectorAll('.cam-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        camVideo.style.filter = btn.dataset.filter;
+        document.querySelectorAll('.cam-filter').forEach(b => {
+          b.className = b === btn
+            ? 'cam-filter px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-bold'
+            : 'cam-filter px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-[10px] font-bold';
+        });
+      });
+    });
+
+    // Header Actions
+    document.getElementById('btnOpenLiveTikTokHeader').addEventListener('click', () => {
+      window.open('https://www.tiktok.com/live', '_blank');
+    });
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    // Tab Media
+    document.querySelectorAll('.media-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.media;
+        document.querySelectorAll('.media-btn').forEach(b => {
+          b.className = b === btn
+            ? 'media-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950'
+            : 'media-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200';
+        });
+        ['yt', 'mp4', 'mp3'].forEach(id => {
+          document.getElementById('panel-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    function playYouTubeQuery(raw) {
+      const q = (raw || '').trim();
+      if (!q) return showToast('Ketik judul lagu atau tempel link YouTube dulu.');
+      const match = q.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      const frame = document.getElementById('ytFrame');
+      const ph = document.getElementById('ytPlaceholder');
+      if (match) {
+        frame.src = `https://www.youtube.com/embed/${match[1]}?autoplay=1`;
+        frame.classList.remove('hidden');
+        ph.classList.add('hidden');
+        document.getElementById('audioSourceStatus').textContent = 'YouTube Embed Aktif';
+      } else {
+        window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q + ' karaoke')}`, '_blank');
+        showToast('Membuka hasil pencarian karaoke di YouTube!');
+      }
+    }
+    document.getElementById('btnYtGo').addEventListener('click', () => {
+      playYouTubeQuery(document.getElementById('ytInput').value);
+    });
+
+    // Modal Panduan & TTS
+    document.getElementById('btnShowGuide').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseGuide').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.add('hidden');
+    });
+    document.getElementById('btnTestTts').addEventListener('click', () => {
+      speakText('Halo, ini tes suara Google dari Reza Cafe 77 Monitor Live dan Karaoke. Suara siap digunakan!');
+      showToast('Memutar tes Suara Google...');
+    });
+    document.getElementById('btnQuickTts').addEventListener('click', () => {
+      speakText('Suara Google aktif untuk membacakan request lagu dari penonton TikTok.');
+      showToast('Suara Google aktif!');
+    });
+
+    // Web Audio API Mixer Engine
+    let specCtx = null;
+    let specAnalyser = null;
+    let micAnalyser = null;
+    let bassFilter = null;
+    let midFilter = null;
+    let trebleFilter = null;
+    let musicCompressor = null;
+    let masterGain = null;
+    let micGain = null;
+    let mp4SrcNode = null;
+    let mp3SrcNode = null;
+    let mediaActive = false;
+    let micActive = false;
+    let stabilOn = true;
+    let limitOn = true;
+
+    function ensureAudioCtx() {
+      if (!specCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        specCtx = new AudioCtx();
+
+        bassFilter = specCtx.createBiquadFilter();
+        bassFilter.type = 'lowshelf';
+        bassFilter.frequency.value = 100;
+
+        midFilter = specCtx.createBiquadFilter();
+        midFilter.type = 'peaking';
+        midFilter.frequency.value = 1000;
+        midFilter.Q.value = 1.0;
+
+        trebleFilter = specCtx.createBiquadFilter();
+        trebleFilter.type = 'highshelf';
+        trebleFilter.frequency.value = 6000;
+
+        musicCompressor = specCtx.createDynamicsCompressor();
+        musicCompressor.threshold.value = -6;
+        musicCompressor.knee.value = 24;
+        musicCompressor.ratio.value = 12;
+        musicCompressor.attack.value = 0.003;
+        musicCompressor.release.value = 0.14;
+
+        masterGain = specCtx.createGain();
+        masterGain.gain.value = 0.95;
+
+        micGain = specCtx.createGain();
+        micGain.gain.value = 1.1;
+
+        specAnalyser = specCtx.createAnalyser();
+        specAnalyser.fftSize = 64;
+
+        micAnalyser = specCtx.createAnalyser();
+        micAnalyser.fftSize = 64;
+
+        bassFilter.connect(midFilter);
+        midFilter.connect(trebleFilter);
+        trebleFilter.connect(musicCompressor);
+        musicCompressor.connect(masterGain);
+        masterGain.connect(specAnalyser);
+        specAnalyser.connect(specCtx.destination);
+
+        micGain.connect(micAnalyser);
+        micAnalyser.connect(specCtx.destination);
+      }
+      if (specCtx.state === 'suspended') specCtx.resume();
+    }
+
+    const mp4Player = document.getElementById('mp4Player');
+    const mp3Player = document.getElementById('mp3Player');
+    document.getElementById('mp4File').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      ensureAudioCtx();
+      if (!mp4SrcNode) {
+        mp4SrcNode = specCtx.createMediaElementSource(mp4Player);
+        mp4SrcNode.connect(bassFilter);
+      }
+      mp4Player.src = URL.createObjectURL(f);
+      mp4Player.play().catch(() => {});
+      mediaActive = true;
+      document.getElementById('audioSourceStatus').textContent = 'MP4 → Mixer: ' + f.name;
+      showToast('MP4 masuk ke Mixer 30-CH!');
+    });
+    document.getElementById('mp3File').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      ensureAudioCtx();
+      if (!mp3SrcNode) {
+        mp3SrcNode = specCtx.createMediaElementSource(mp3Player);
+        mp3SrcNode.connect(bassFilter);
+      }
+      mp3Player.src = URL.createObjectURL(f);
+      document.getElementById('mp3Title').textContent = f.name;
+      mp3Player.play().catch(() => {});
+      mediaActive = true;
+      document.getElementById('audioSourceStatus').textContent = 'MP3 → Mixer: ' + f.name;
+      showToast('MP3 masuk ke Mixer 30-CH!');
+    });
+
+    document.getElementById('btnTabYtHeader').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        return showToast('Fitur TAB YT hanya berjalan di Chrome/Edge Laptop (bukan di HP).');
+      }
+      try {
+        ensureAudioCtx();
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { displaySurface: 'browser' },
+          audio: true,
+          preferCurrentTab: false
+        });
+        const tracks = stream.getAudioTracks();
+        if (!tracks.length) {
+          stream.getTracks().forEach(t => t.stop());
+          return showToast('Centang "Share tab audio" di pojok kiri bawah saat memilih tab YouTube!');
+        }
+        const src = specCtx.createMediaStreamSource(new MediaStream(tracks));
+        src.connect(bassFilter);
+        mediaActive = true;
+        document.getElementById('audioSourceStatus').textContent = 'TAB YT → MIXER AKTIF';
+        document.getElementById('mediaSpecStatus').textContent = 'TAB YT → MIXER';
+        showToast('Audio TAB YT terhubung ke Mixer & Speaker!');
+        tracks[0].addEventListener('ended', () => {
+          document.getElementById('mediaSpecStatus').textContent = 'STANDBY';
+        });
+      } catch (e) {
+        showToast('Pengambilan TAB YT dibatalkan atau izin ditolak.');
+      }
+    });
+
+    // Spectrum Canvas Loop
+    const specCanvas = document.getElementById('mediaSpecCanvas');
+    const mixerSpecCanvas = document.getElementById('mixerSpecCanvas');
+    const micSpecCanvas = document.getElementById('micSpecCanvas');
+    const eqCurveCanvas = document.getElementById('eqCurveCanvas');
+    const sCtx = specCanvas.getContext('2d');
+    const mxCtx = mixerSpecCanvas.getContext('2d');
+    const mcCtx = micSpecCanvas.getContext('2d');
+    const eqCtx = eqCurveCanvas.getContext('2d');
+
+    function resizeSpec() {
+      [specCanvas, mixerSpecCanvas, micSpecCanvas, eqCurveCanvas].forEach(c => {
+        if (!c) return;
+        c.width = c.clientWidth || 300;
+        c.height = c.clientHeight || 44;
+      });
+    }
+    window.addEventListener('resize', resizeSpec);
+    resizeSpec();
+
+    function drawBars(ctx, canvas, analyser, isActive, isMic) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const bars = 24;
+      const bw = (w / bars) - 2;
+      const data = new Uint8Array(bars);
+      if (analyser && isActive) {
+        analyser.getByteFrequencyData(data);
+      } else {
+        for (let i = 0; i < bars; i++) {
+          data[i] = 18 + Math.sin(Date.now() / 220 + i * 0.55) * 12;
+        }
+      }
+      for (let i = 0; i < bars; i++) {
+        const val = data[i];
+        const bh = Math.max(3, (val / 255) * (h - 4));
+        const g = ctx.createLinearGradient(0, h - bh, 0, h);
+        if (isMic) {
+          g.addColorStop(0, '#67e8f9');
+          g.addColorStop(0.55, '#06b6d4');
+          g.addColorStop(1, '#1d4ed8');
+        } else {
+          g.addColorStop(0, '#fde047');
+          g.addColorStop(0.5, '#f97316');
+          g.addColorStop(1, '#ec4899');
+        }
+        ctx.fillStyle = g;
+        ctx.fillRect(i * (bw + 2), h - bh, bw, bh);
+      }
+    }
+
+    let eqBassVal = 0, eqMidVal = 0, eqTrebleVal = 0;
+    function drawEqCurve() {
+      const w = eqCurveCanvas.width;
+      const h = eqCurveCanvas.height;
+      eqCtx.clearRect(0, 0, w, h);
+      const midY = h / 2;
+      eqCtx.strokeStyle = 'rgba(148,163,184,0.25)';
+      eqCtx.beginPath(); eqCtx.moveTo(0, midY); eqCtx.lineTo(w, midY); eqCtx.stroke();
+
+      eqCtx.strokeStyle = '#34d399';
+      eqCtx.lineWidth = 2;
+      eqCtx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const n = x / w;
+        const b = eqBassVal * Math.exp(-Math.pow((n - 0.16) / 0.18, 2));
+        const m = eqMidVal * Math.exp(-Math.pow((n - 0.50) / 0.20, 2));
+        const t = eqTrebleVal * Math.exp(-Math.pow((n - 0.84) / 0.18, 2));
+        const y = midY - ((b + m + t) / 12) * (midY - 4);
+        if (x === 0) eqCtx.moveTo(x, y); else eqCtx.lineTo(x, y);
+      }
+      eqCtx.stroke();
+      document.getElementById('eqCurveInfo').textContent = `B:${eqBassVal} M:${eqMidVal} T:${eqTrebleVal}`;
+    }
+
+    function drawSpectrum() {
+      drawBars(sCtx, specCanvas, specAnalyser, mediaActive, false);
+      drawBars(mxCtx, mixerSpecCanvas, specAnalyser, mediaActive, false);
+      drawBars(mcCtx, micSpecCanvas, micAnalyser, micActive && micOn, true);
+      drawEqCurve();
+      requestAnimationFrame(drawSpectrum);
+    }
+    drawSpectrum();
+
+    // Antrian Lagu TikTok + TTS
+    let queue = [];
+    function speakText(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'id-ID';
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    function renderQueue() {
+      const list = document.getElementById('queueList');
+      document.getElementById('queueCount').textContent = queue.length;
+      if (queue.length === 0) {
+        list.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">Belum ada antrian lagu.</div>`;
+        return;
+      }
+      list.innerHTML = queue.map((item, idx) => `
+        <div class="p-2 rounded-lg bg-black/50 border border-slate-700 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-amber-300 truncate">${idx + 1}. ${item.user}</div>
+            <div class="text-[11px] text-white truncate">🎵 ${item.song}</div>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick="speakQueue(${idx})" class="px-2 py-1 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-[10px] font-bold" title="Bacakan">🔊</button>
+            <button type="button" onclick="playFromQueue(${idx})" class="px-2 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-[10px] font-bold">▶ YT</button>
+            <button type="button" onclick="removeQueue(${idx})" class="px-2 py-1 rounded bg-slate-800 hover:bg-rose-600 text-slate-200 text-[10px] font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.speakQueue = function(idx) {
+      const item = queue[idx];
+      if (!item) return;
+      speakText(`Request lagu dari ${item.user}, judul ${item.song}`);
+      showToast(`Membacakan request: ${item.user}`);
+    };
+
+    window.playFromQueue = function(idx) {
+      const item = queue[idx];
+      if (!item) return;
+      document.getElementById('ytInput').value = item.song;
+      playYouTubeQuery(item.song);
+    };
+
+    window.removeQueue = function(idx) {
+      queue.splice(idx, 1);
+      renderQueue();
+    };
+
+    document.getElementById('btnAddReq').addEventListener('click', () => {
+      const user = document.getElementById('reqUser').value.trim() || 'Penonton';
+      const song = document.getElementById('reqSong').value.trim();
+      if (!song) return showToast('Isi judul lagu request dulu.');
+      queue.push({ user, song });
+      document.getElementById('reqUser').value = '';
+      document.getElementById('reqSong').value = '';
+      document.getElementById('headerMarquee').textContent = `★ REQUEST BARU: ${user} — ${song} ★ REZA CAFE77 LIVE KARAOKE ★`;
+      speakText(`Request lagu dari ${user}, judul ${song}`);
+      renderQueue();
+    });
+    renderQueue();
+
+    // 30-Channel Mixer 3D
+    const chLabels = [
+      'MIC 1','MIC 2','MIC 3','MIC 4','SOUNDCARD','TAB YT','MP3','MP4',
+      'KICK','SNARE','HI-HAT','BASS','GUITAR','KEYB','PIANO','PERC',
+      'SUB L','SUB R','AUX 1','AUX 2','FX RET','ECHO','REVERB','CHORUS',
+      'LIVE L','LIVE R','MON L','MON R','GROUP A','GROUP B'
+    ];
+    const channels = Array.from({ length: 30 }, (_, i) => ({
+      id: i + 1, name: chLabels[i] || `CH ${i + 1}`,
+      fader: i < 8 ? 82 : 65, gain: 0, high: 0, mid: 0, low: 0, pan: 0, mute: false, solo: false
+    }));
+    let selectedCh = 0;
+    let mixerOn = true;
+    let is3D = true;
+
+    function build30Channels() {
+      const rack = document.getElementById('channelRack');
+      rack.innerHTML = channels.map((ch, i) => `
+        <div onclick="selectChannel(${i})" class="ch-strip ${i === selectedCh ? 'selected' : ''} ${ch.mute ? 'muted' : ''} rounded-xl p-1.5 min-w-[66px] flex flex-col items-center justify-between gap-1 shrink-0 cursor-pointer">
+          <div class="text-center w-full">
+            <div class="text-[9px] font-black text-amber-300">CH ${String(ch.id).padStart(2, '0')}</div>
+            <div class="text-[8px] font-bold text-slate-300 truncate">${ch.name}</div>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" onclick="event.stopPropagation(); toggleChMute(${i})" class="w-6 h-5 rounded text-[8px] font-black ${ch.mute ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300'}">M</button>
+            <button type="button" onclick="event.stopPropagation(); toggleChSolo(${i})" class="w-6 h-5 rounded text-[8px] font-black ${ch.solo ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">S</button>
+          </div>
+          <div class="flex-1 flex items-center justify-center min-h-[110px]">
+            <input type="range" min="0" max="100" value="${ch.fader}" oninput="onFaderInput(${i}, this.value)" onclick="event.stopPropagation()" class="v-fader" />
+          </div>
+          <div id="ch-val-${i}" class="text-[9px] font-mono font-bold text-amber-200">${ch.fader}%</div>
+        </div>
+      `).join('');
+    }
+
+    window.selectChannel = function(i) { selectedCh = i; build30Channels(); updateInspector(); };
+    window.onFaderInput = function(i, val) {
+      channels[i].fader = Number(val);
+      const lbl = document.getElementById(`ch-val-${i}`);
+      if (lbl) lbl.textContent = `${val}%`;
+    };
+    window.toggleChMute = function(i) { channels[i].mute = !channels[i].mute; build30Channels(); updateInspector(); };
+    window.toggleChSolo = function(i) { channels[i].solo = !channels[i].solo; build30Channels(); updateInspector(); };
+
+    function updateInspector() {
+      const ch = channels[selectedCh];
+      document.getElementById('inspName').textContent = `CH ${String(ch.id).padStart(2, '0')} • ${ch.name}`;
+      ['Gain','High','Mid','Low','Pan'].forEach(k => {
+        const key = k.toLowerCase();
+        document.getElementById('insp' + k).value = ch[key];
+        document.getElementById('insp' + k + 'Val').textContent =
+          key === 'pan' ? (ch.pan === 0 ? 'C' : (ch.pan < 0 ? `L${Math.abs(ch.pan)}` : `R${ch.pan}`)) : `${ch[key] > 0 ? '+' : ''}${ch[key]} dB`;
+      });
+      document.getElementById('inspMute').className = `px-2 py-1 rounded text-[10px] font-bold ${ch.mute ? 'bg-rose-600 text-white' : 'bg-slate-800 hover:bg-rose-600'}`;
+      document.getElementById('inspSolo').className = `px-2 py-1 rounded text-[10px] font-bold ${ch.solo ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 hover:bg-amber-500'}`;
+    }
+
+    ['Gain','High','Mid','Low','Pan'].forEach(k => {
+      document.getElementById('insp' + k).addEventListener('input', e => {
+        channels[selectedCh][k.toLowerCase()] = Number(e.target.value);
+        updateInspector();
+      });
+    });
+    document.getElementById('inspMute').addEventListener('click', () => window.toggleChMute(selectedCh));
+    document.getElementById('inspSolo').addEventListener('click', () => window.toggleChSolo(selectedCh));
+
+    document.getElementById('btnToggleMixer').addEventListener('click', (e) => {
+      mixerOn = !mixerOn;
+      e.target.textContent = mixerOn ? '⚡ MIXER: ON' : '⚡ MIXER: OFF';
+      e.target.className = mixerOn ? 'h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-[11px]' : 'h-8 rounded-lg bg-rose-700 font-bold text-[11px]';
+      document.getElementById('mixerOffOverlay').classList.toggle('hidden', mixerOn);
+      if (masterGain) masterGain.gain.value = mixerOn ? Number(document.getElementById('masterMusicSlider').value) / 100 : 1.0;
+    });
+
+    document.getElementById('btnToggle3D').addEventListener('click', (e) => {
+      is3D = !is3D;
+      e.target.textContent = is3D ? '🧊 3D: ON' : '🧊 3D: FLAT';
+      document.getElementById('mixer3dDeck').classList.toggle('flat-view', !is3D);
+    });
+
+    document.getElementById('btnMicMute').addEventListener('click', (e) => {
+      micOn = !micOn;
+      e.target.textContent = micOn ? '🎤 MIC: ON' : '🎤 MIC: OFF';
+      e.target.className = micOn ? 'h-8 rounded-lg bg-cyan-600 hover:bg-cyan-500 font-bold text-[11px]' : 'h-8 rounded-lg bg-rose-600 hover:bg-rose-500 font-bold text-[11px]';
+      if (micGain) micGain.gain.value = micOn ? Number(document.getElementById('masterMicSlider').value) / 100 : 0;
+    });
+
+    document.getElementById('btnStabilMixer').addEventListener('click', (e) => {
+      stabilOn = !stabilOn;
+      e.target.textContent = stabilOn ? 'STABIL: ON' : 'STABIL: OFF';
+      e.target.className = stabilOn ? 'px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black' : 'px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 text-[9px] font-black';
+      if (musicCompressor) musicCompressor.knee.value = stabilOn ? 24 : 2;
+      showToast(stabilOn ? 'Penstabil anti-over aktif!' : 'Penstabil dimatikan.');
+    });
+
+    document.getElementById('btnLimitMixer').addEventListener('click', (e) => {
+      limitOn = !limitOn;
+      e.target.textContent = limitOn ? 'LIMIT: ON' : 'LIMIT: OFF';
+      e.target.className = limitOn ? 'px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black' : 'px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 text-[9px] font-black';
+      if (musicCompressor) musicCompressor.ratio.value = limitOn ? 12 : 1;
+      showToast(limitOn ? 'Limiter aktif: suara musik aman tidak over!' : 'Limiter dimatikan.');
+    });
+
+    document.getElementById('masterMicSlider').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('micGainBadge').textContent = v + '%';
+      if (micGain && micOn) micGain.gain.value = v / 100;
+    });
+
+    document.getElementById('masterMusicSlider').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('musicGainBadge').textContent = v + '%';
+      if (masterGain && mixerOn) masterGain.gain.value = v / 100;
+    });
+
+    document.getElementById('btnConnectMic').addEventListener('click', async () => {
+      try {
+        ensureAudioCtx();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+        specCtx.createMediaStreamSource(stream).connect(micGain);
+        micActive = true;
+        document.getElementById('mediaSpecStatus').textContent = 'MIC / SC AKTIF';
+        showToast('Mikrofon / Soundcard terhubung ke Spectrum & Master Mic!');
+      } catch (e) {
+        showToast('Izin mikrofon diperlukan.');
+      }
+    });
+
+    document.getElementById('presetSelect').addEventListener('change', (e) => {
+      const val = e.target.value;
+      const map = {
+        flat: [0, 0, 0], flatwarm: [2, 0, -1], deepbass: [6, -1, 1], basshoreg: [8, -1, 3],
+        overpower: [7, 2, 4], subpunch: [8, 0, 2], karaoke: [3, 1, 3], dangdut: [6, 2, 4],
+        koplo: [7, 2, 4], livehall: [4, 0, 2], liveband: [3, 1, 3], warmclub: [5, -1, 2],
+        dj: [7, -1, 5], vocalboost: [-1, 3, 4], studiomaster: [2, 1, 2], acoustic: [1, 2, 3],
+        rock: [5, 1, 5], pop: [2, 1, 4], outdoor: [6, 2, 4], ceramah: [-2, 3, 4],
+        podcast: [2, 2, 2], sholawat: [4, 2, 3]
+      };
+      const [b, m, t] = map[val] || [0, 0, 0];
+      eqBassVal = b; eqMidVal = m; eqTrebleVal = t;
+      if (bassFilter) bassFilter.gain.value = b;
+      if (midFilter) midFilter.gain.value = m;
+      if (trebleFilter) trebleFilter.gain.value = t;
+      showToast('Preset diterapkan: ' + e.target.options[e.target.selectedIndex].text);
+    });
+    document.getElementById('vocalFxSelect').addEventListener('change', (e) => {
+      showToast('Vocal FX aktif: ' + e.target.options[e.target.selectedIndex].text);
+    });
+    document.getElementById('harmonySelect').addEventListener('change', (e) => {
+      showToast('Harmony Vocal: ' + e.target.options[e.target.selectedIndex].text);
+    });
+
+    build30Channels();
+    updateInspector();
+  </script>
+</body>
+</html>
