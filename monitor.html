@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>REZA CAFE77 — Smart Monitor Live Karaoke & Mixer 30-CH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 36%),
+        radial-gradient(circle at 85% 100%, rgba(34, 211, 238, 0.07), transparent 38%),
+        #050507;
+      color: #f8fafc;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marqueeScroll 18s linear infinite;
+    }
+
+    /* 3D Console Deck */
+    .mixer-3d-stage { perspective: 1400px; }
+    .mixer-3d-deck {
+      transform: rotateX(4deg);
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+      background: linear-gradient(180deg, #272d38 0%, #1b2029 50%, #12151c 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 24px rgba(168, 85, 247, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .mixer-3d-deck.flat-view { transform: rotateX(0deg); }
+
+    .ch-strip {
+      background: linear-gradient(180deg, #2a3140 0%, #1d222d 65%, #141820 100%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ch-strip.selected {
+      border-color: rgba(250, 204, 21, 0.95);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.55), 0 0 16px rgba(168, 85, 247, 0.35);
+    }
+    .ch-strip.muted { border-color: #ef4444; opacity: 0.65; }
+    .mixer-off-overlay {
+      backdrop-filter: blur(3px);
+      background: rgba(6, 9, 19, 0.78);
+    }
+
+    input[type="range"].h-fader {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+    }
+    input[type="range"].h-fader::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: #fbbf24;
+      border: 1px solid #fff;
+      cursor: pointer;
+    }
+
+    input[type="range"].v-fader {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 96px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #07090d, #334155);
+      transform: rotate(-90deg);
+      cursor: pointer;
+    }
+    input[type="range"].v-fader::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 20px;
+      border-radius: 3px;
+      background: #f8fafc;
+      border: 1.5px solid #f59e0b;
+      cursor: pointer;
+    }
+
+    .ch-scroll::-webkit-scrollbar { height: 8px; width: 6px; }
+    .ch-scroll::-webkit-scrollbar-track { background: #0a0d13; border-radius: 999px; }
+    .ch-scroll::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 999px; }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden p-2 gap-2">
+
+  <!-- HEADER ATAS -->
+  <header class="shrink-0 bg-zinc-900/90 border border-cyan-400/35 shadow-lg shadow-purple-500/10 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-yellow-300 via-pink-500 to-cyan-500 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-md shadow-pink-500/30">
+        RC77
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-black bg-gradient-to-r from-amber-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent truncate">REZA CAFE77 <span class="text-white">MONITOR LIVE &amp; KARAOKE</span></h1>
+          <span class="hidden sm:inline px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 text-cyan-200 border border-cyan-400/45">PRO DSP • 30-CH 3D</span>
+        </div>
+        <div class="text-[10px] text-slate-300 overflow-hidden w-48 sm:w-80">
+          <div id="headerMarquee" class="marquee-track text-amber-200 font-semibold">
+            ★ REZA CAFE77 MONITOR LIVE &amp; KARAOKE ★ REQUEST LAGU DI KOMENTAR TIKTOK ★
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button id="btnTabYtHeader" type="button" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-red-600 to-orange-500 hover:brightness-110 text-white text-[11px] font-bold shadow">
+        📺 TAB YT
+      </button>
+      <button id="btnOpenLiveTikTokHeader" type="button" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-pink-600 to-purple-600 hover:brightness-110 text-white text-[11px] font-bold shadow">
+        📡 LIVE TIKTOK
+      </button>
+      <button id="btnFullscreen" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-cyan-400/40 text-cyan-100 text-[11px] font-bold">
+        ⛶ FULL LAYAR
+      </button>
+    </div>
+  </header>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black shadow-2xl"></div>
+
+  <!-- MAIN CONTENT AREA (PAS 1 LAYAR PENUH) -->
+  <main class="flex-1 min-h-0 flex flex-col overflow-hidden">
+
+    <!-- VIEW 1: MONITOR LIVE KARAOKE -->
+    <section id="view-monitor" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2 overflow-hidden">
+      <!-- KIRI: PEMUTAR MEDIA + SPECTRUM -->
+      <div class="lg:col-span-8 flex flex-col gap-2 min-h-0 bg-slate-900/85 border border-slate-800 rounded-xl p-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex gap-1">
+            <button type="button" data-media="yt" class="media-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950">▶ YouTube</button>
+            <button type="button" data-media="mp4" class="media-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200">🎬 MP4</button>
+            <button type="button" data-media="mp3" class="media-btn px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200">🎵 MP3</button>
+          </div>
+          <span id="audioSourceStatus" class="text-[10px] font-bold text-emerald-300">Siap Putar</span>
+        </div>
+
+        <!-- PANEL YOUTUBE -->
+        <div id="panel-yt" class="flex-1 min-h-0 flex flex-col gap-2">
+          <div class="flex gap-1.5 shrink-0">
+            <input id="ytInput" type="text" placeholder="Ketik judul lagu karaoke atau tempel link YouTube..." class="flex-1 px-3 py-1.5 rounded-lg bg-black/60 border border-amber-500/30 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <button id="btnYtGo" type="button" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold shrink-0">Putar / Cari</button>
+          </div>
+          <div class="flex-1 min-h-0 bg-black rounded-xl border border-slate-800 relative flex items-center justify-center overflow-hidden">
+            <div id="ytPlaceholder" class="text-center text-xs text-slate-400 p-4">
+              Tempel link YouTube atau ketik judul lagu lalu tekan <b>Putar / Cari</b>.<br/>
+              Atau gunakan tombol <b>📺 TAB YT</b> di kanan atas untuk menangkap audio tab YouTube.
+            </div>
+            <iframe id="ytFrame" class="hidden w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <!-- PANEL MP4 -->
+        <div id="panel-mp4" class="hidden flex-1 min-h-0 flex flex-col gap-2">
+          <input id="mp4File" type="file" accept="video/*" class="shrink-0 text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-bold" />
+          <div class="flex-1 min-h-0 bg-black rounded-xl overflow-hidden flex items-center justify-center">
+            <video id="mp4Player" controls playsinline class="w-full h-full max-h-full bg-black"></video>
+          </div>
+        </div>
+
+        <!-- PANEL MP3 -->
+        <div id="panel-mp3" class="hidden flex-1 min-h-0 flex flex-col justify-center gap-3 p-4 bg-black/50 rounded-xl border border-slate-800">
+          <div id="mp3Title" class="text-sm font-bold text-amber-300 truncate text-center">Belum ada file MP3 dipilih</div>
+          <input id="mp3File" type="file" accept="audio/*" class="mx-auto text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-bold" />
+          <audio id="mp3Player" controls class="w-full"></audio>
+        </div>
+
+        <!-- SPECTRUM MUSIK MEDIA -->
+        <div class="shrink-0 bg-black/70 border border-amber-500/25 rounded-lg p-1.5">
+          <div class="flex justify-between text-[9px] font-bold px-1 mb-0.5">
+            <span class="text-amber-300">SPECTRUM MUSIK MEDIA</span>
+            <span id="mediaSpecStatus" class="text-cyan-300">STANDBY</span>
+          </div>
+          <canvas id="mediaSpecCanvas" class="w-full h-12 rounded bg-[#05070c] block"></canvas>
+        </div>
+      </div>
+
+      <!-- KANAN: ANTRIAN LAGU TIKTOK -->
+      <div class="lg:col-span-4 flex flex-col gap-2 min-h-0 bg-slate-900/85 border border-slate-800 rounded-xl p-2.5">
+        <div class="flex items-center justify-between shrink-0 gap-1">
+          <h2 class="text-xs font-black text-amber-300">📋 REQUEST LAGU TIKTOK</h2>
+          <div class="flex items-center gap-1">
+            <button id="btnQuickTts" type="button" class="px-2 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-[9px] font-bold">🔊 Suara Google</button>
+            <span id="queueCount" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200">0</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 shrink-0">
+          <input id="reqUser" type="text" placeholder="Nama TikTok (contoh: @budi)" class="w-full px-2.5 py-1.5 rounded-lg bg-black/60 border border-slate-700 text-xs text-white" />
+          <div class="flex gap-1.5">
+            <input id="reqSong" type="text" placeholder="Judul lagu request..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-black/60 border border-slate-700 text-xs text-white" />
+            <button id="btnAddReq" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0">+ Tambah</button>
+          </div>
+        </div>
+
+        <div id="queueList" class="flex-1 min-h-0 overflow-y-auto ch-scroll space-y-1.5 pr-1"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MIXER DIGITAL 30-CH 3D -->
+    <section id="view-mixer" class="hidden flex-1 min-h-0 flex flex-col gap-1.5 overflow-hidden">
+      <!-- Bar Kontrol Atas Mixer -->
+      <div class="shrink-0 bg-slate-900/90 border border-slate-800 rounded-xl p-2 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 items-center">
+        <button id="btnToggleMixer" type="button" class="h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-[11px]">⚡ MIXER: ON</button>
+        <button id="btnToggle3D" type="button" class="h-8 rounded-lg bg-amber-600 hover:bg-amber-500 font-bold text-[11px]">🧊 3D: ON</button>
+        <button id="btnMicMute" type="button" class="h-8 rounded-lg bg-cyan-600 hover:bg-cyan-500 font-bold text-[11px]">🎤 MIC: ON</button>
+        <button id="btnConnectMic" type="button" class="h-8 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-bold text-[11px]">🎧 MIC / SC</button>
+        <select id="presetSelect" class="h-8 rounded-lg bg-black/70 border border-amber-500/30 text-[10px] font-bold text-amber-200 px-2">
+          <option value="flat">Preset: Flat (Original)</option>
+          <option value="flatwarm">Flat Warm</option>
+          <option value="deepbass">Deep Bass</option>
+          <option value="basshoreg">Bass Horeg</option>
+          <option value="overpower">Over Power</option>
+          <option value="subpunch">Subwoofer Punch</option>
+          <option value="karaoke">Karaoke Pro</option>
+          <option value="dangdut">Dangdut Power</option>
+          <option value="koplo">Koplo Kendang</option>
+          <option value="livehall">Live Hall</option>
+          <option value="liveband">Live Band</option>
+          <option value="warmclub">Warm Club</option>
+          <option value="dj">DJ / Dugem</option>
+          <option value="vocalboost">Vocal Clarity</option>
+          <option value="studiomaster">Studio Master</option>
+          <option value="acoustic">Acoustic</option>
+          <option value="rock">Rock Concert</option>
+          <option value="pop">Pop Brightness</option>
+          <option value="outdoor">Outdoor Panggung</option>
+          <option value="ceramah">Ceramah / MC</option>
+          <option value="podcast">Podcast / Radio</option>
+          <option value="sholawat">Sholawat / Hadroh</option>
+        </select>
+        <select id="vocalFxSelect" class="h-8 rounded-lg bg-black/70 border border-emerald-500/30 text-[10px] font-bold text-emerald-200 px-2">
+          <option value="dry">Vocal FX: Dry / Off</option>
+          <option value="room">Small Room</option>
+          <option value="plate">Warm Plate</option>
+          <option value="hall">Large Hall</option>
+          <option value="arena">Concert Arena</option>
+          <option value="slap">Slap Echo</option>
+          <option value="pingpong">Ping-Pong Delay</option>
+          <option value="chorus">Chorus Lush</option>
+        </select>
+        <select id="harmonySelect" class="h-8 rounded-lg bg-black/70 border border-cyan-500/30 text-[10px] font-bold text-cyan-200 px-2">
+          <option value="off">Harmony: Off</option>
+          <option value="octdown">Octave Down (-12)</option>
+          <option value="octup">Octave Up (+12)</option>
+          <option value="3rdup">3rd Up (+4)</option>
+          <option value="5thup">5th Up (+7)</option>
+          <option value="double">Double Track</option>
+          <option value="choir">Choir Full</option>
+          <option value="vocoder">Robot / Vocoder</option>
+        </select>
+        <button id="btnShowGuide" type="button" class="h-8 rounded-lg bg-rose-600 hover:bg-rose-500 font-bold text-[11px]">📖 PANDUAN</button>
+      </div>
+
+      <!-- Running Text Mixer -->
+      <div class="shrink-0 bg-black/80 border border-amber-500/30 rounded-lg px-2 py-1 overflow-hidden">
+        <div class="marquee-track text-[10px] font-black tracking-widest text-amber-300">
+          ★ REZA CAFE77 MIXER DIGITAL 30-CH 3D PRO AUDIO ★ VOCAL FX &amp; HARMONY ★ KONEKSI SOUNDCARD PLUG &amp; PLAY ★
+        </div>
+      </div>
+
+      <!-- Panel Khusus: Setelan Vocal Mic, Master Volume Mic, Dual Spectrum & Kurva EQ -->
+      <div class="shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-1.5">
+        <!-- Master Volume Mic & Vocal FX -->
+        <div class="lg:col-span-4 bg-slate-900/90 border border-cyan-500/35 rounded-xl p-2 flex flex-col justify-center gap-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-black text-cyan-300">🎤 VOCAL MIC &amp; 🛡 PENSTABIL</span>
+            <div class="flex items-center gap-1">
+              <button id="btnStabilMixer" type="button" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black">STABIL: ON</button>
+              <button id="btnLimitMixer" type="button" class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black">LIMIT: ON</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[9px] font-bold text-slate-300 w-16">Master Mic</span>
+            <input id="masterMicSlider" type="range" min="0" max="150" value="110" class="h-fader flex-1" />
+            <span id="micGainBadge" class="text-[9px] font-mono text-cyan-200 w-8 text-right">110%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[9px] font-bold text-slate-300 w-16">Master Musik</span>
+            <input id="masterMusicSlider" type="range" min="0" max="125" value="95" class="h-fader flex-1" />
+            <span id="musicGainBadge" class="text-[9px] font-mono text-amber-200 w-8 text-right">95%</span>
+          </div>
+        </div>
+
+        <!-- Dual Spectrum (Mixer/Musik + Vocal Mic) -->
+        <div class="lg:col-span-4 bg-slate-900/90 border border-amber-500/30 rounded-xl p-2 grid grid-cols-2 gap-1.5">
+          <div>
+            <div class="text-[9px] font-bold text-amber-300 mb-0.5">SPECTRUM MIXER</div>
+            <canvas id="mixerSpecCanvas" class="w-full h-11 rounded bg-[#05070c] block"></canvas>
+          </div>
+          <div>
+            <div class="text-[9px] font-bold text-cyan-300 mb-0.5">SPECTRUM MIC</div>
+            <canvas id="micSpecCanvas" class="w-full h-11 rounded bg-[#05070c] block"></canvas>
+          </div>
+        </div>
+
+        <!-- Kurva EQ Real-time -->
+        <div class="lg:col-span-4 bg-slate-900/90 border border-emerald-500/30 rounded-xl p-2">
+          <div class="flex justify-between text-[9px] font-bold mb-0.5">
+            <span class="text-emerald-300">KURVA EQ MASTER</span>
+            <span id="eqCurveInfo" class="text-slate-300 font-mono">B:0 M:0 T:0</span>
+          </div>
+          <canvas id="eqCurveCanvas" class="w-full h-11 rounded bg-[#05070c] block"></canvas>
+        </div>
+      </div>
+
+      <!-- 3D Channel Deck -->
+      <div class="flex-1 min-h-0 relative mixer-3d-stage flex flex-col">
+        <div id="mixer3dDeck" class="mixer-3d-deck flex-1 min-h-0 rounded-2xl p-2 flex flex-col gap-1.5 relative">
+          <div id="channelRack" class="flex-1 min-h-0 flex gap-1.5 overflow-x-auto ch-scroll pb-1 items-stretch"></div>
+
+          <!-- Inspector Channel Aktif -->
+          <div class="shrink-0 bg-slate-950/90 border border-amber-500/30 rounded-xl px-2.5 py-1.5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 items-center">
+            <div class="min-w-0">
+              <div class="text-[9px] font-bold text-amber-400">CHANNEL AKTIF</div>
+              <div id="inspName" class="text-[11px] font-black text-white truncate">CH 01 • MIC 1</div>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex justify-between text-[9px] font-bold"><span>GAIN</span><span id="inspGainVal" class="text-amber-300">0 dB</span></div>
+              <input id="inspGain" type="range" min="-12" max="12" value="0" class="h-fader" />
+            </div>
+            <div class="flex flex-col">
+              <div class="flex justify-between text-[9px] font-bold"><span>HIGH</span><span id="inspHighVal" class="text-amber-300">0 dB</span></div>
+              <input id="inspHigh" type="range" min="-12" max="12" value="0" class="h-fader" />
+            </div>
+            <div class="flex flex-col">
+              <div class="flex justify-between text-[9px] font-bold"><span>MID</span><span id="inspMidVal" class="text-amber-300">0 dB</span></div>
+              <input id="inspMid" type="range" min="-12" max="12" value="0" class="h-fader" />
+            </div>
+            <div class="flex flex-col">
+              <div class="flex justify-between text-[9px] font-bold"><span>LOW</span><span id="inspLowVal" class="text-amber-300">0 dB</span></div>
+              <input id="inspLow" type="range" min=
